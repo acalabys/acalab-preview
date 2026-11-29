@@ -1280,6 +1280,10 @@ h3{margin:0 0 8px; font-size:18px}
   max-width: 720px;
   /* padding: 0 16px; */
 }
+.overview-media--key-direction {
+  /* Preserve the previous figure's desktop height (720 * 2245 / 3167). */
+  max-width: 943.4298px;
+}
 .overview-media img {
   width: 100%;
   height: auto;
@@ -1479,68 +1483,3 @@ h3{margin:0 0 8px; font-size:18px}
     min-height: 200px;
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
