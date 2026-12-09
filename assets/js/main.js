@@ -31,6 +31,13 @@ function setupMobileNav() {
     const open = menu.classList.toggle("open");
     btn.setAttribute("aria-expanded", String(open));
   });
+  // 같은 페이지 안의 링크(#students 등)를 눌러도 모바일 메뉴가 닫히도록
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a") && menu.classList.contains("open")) {
+      menu.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.classList.contains("open")) {
       menu.classList.remove("open");
@@ -239,6 +246,117 @@ function normalizePub(p) {
   return { ...p, year, _time: Number.isFinite(time) ? time : null};
 }
 
+const MARK_LABEL = {
+  "top-tier": "Top-tier",
+  "major": "Major",
+  "cs": "CS Outstanding",
+  "scie-q1": "SCIE Q1",
+  "scie": "SCIE",
+  "best-paper-award": "Best Paper Award",
+  "oral": "Oral"
+};
+
+// "A, B* and C" → ["a", "b", "c"] (공동 1저자 * / "and" 제거)
+function normalizeAuthorName(s) {
+  return String(s || "").replace(/^and\s+/i, "").replace(/\*/g, "").trim().toLowerCase();
+}
+function splitAuthors(authors) {
+  return String(authors || "").split(/,\s*|\s+and\s+/).map(normalizeAuthorName).filter(Boolean);
+}
+
+// highlightNames: 저자 목록에서 굵게 표시할 이름들 (normalizeAuthorName 기준)
+function buildPubItem(p, highlightNames) {
+  const item = document.createElement("li");
+  item.className = "pub-item";
+
+  const title = document.createElement("div");
+  title.className = "pub-title";
+  title.innerHTML = p.title || "";
+
+  const meta = document.createElement("div");
+  meta.className = "pub-meta";
+  if (highlightNames && highlightNames.length) {
+    // 구분자를 유지하면서 이름만 <strong>으로 감싼다
+    String(p.authors || "").split(/(,\s*|\s+and\s+)/).forEach((part, i) => {
+      const isName = i % 2 === 0;
+      if (isName && highlightNames.includes(normalizeAuthorName(part))) {
+        const b = document.createElement("strong");
+        b.className = "pub-author-self";
+        b.textContent = part;
+        meta.appendChild(b);
+      } else {
+        meta.appendChild(document.createTextNode(part));
+      }
+    });
+  } else {
+    meta.textContent = `${p.authors || ""}`;
+  }
+
+  const where = document.createElement("div");
+  where.className = "pub-where";
+  const venuePart = p.venueDisplay || p.venue || "";
+  let metaPart = "";
+  if (p.type === "journal") {
+    const bits = [];
+    if (p.volume) bits.push(`vol. ${p.volume}`);
+    if (p.issue) bits.push(`no. ${p.issue}`);
+    if (p.pages) bits.push(`p. ${p.pages}`);
+    if (p.pubDate) bits.push(p.pubDate);
+    if (p.earlyAccess) bits.push("early access");
+    if (bits.length) metaPart = ", " + bits.join(", ");
+  }
+  where.innerHTML = `<b>${venuePart}</b><span class="pub-where-meta">${safeText(metaPart)}</span>`;
+
+  // marks (venue 옆으로)
+  const marksRow = document.createElement("div");
+  marksRow.className = "mark-row inline";
+  (p.marks || []).forEach(mk => {
+    const span = document.createElement("span");
+    mk = String(mk).toLowerCase();
+    span.className = `mark mark-${mk}`;
+    span.textContent = MARK_LABEL[mk] || mk;
+    marksRow.appendChild(span);
+  });
+
+  // links (venue 옆 끝에)
+  const linksRow = document.createElement("div");
+  linksRow.className = "pub-links inline";
+  (p.links || []).forEach(l => {
+    const a = document.createElement("a");
+    a.className = "pub-link";
+    a.textContent = l.label || "Link";
+    a.href = l.href || "#";
+    if (/^https?:\/\//.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; }
+    linksRow.appendChild(a);
+  });
+
+  // venue + marks + links 한 줄
+  const whereRow = document.createElement("div");
+  whereRow.className = "pub-where-row";
+  whereRow.appendChild(where);
+  if (marksRow.childNodes.length) whereRow.appendChild(marksRow);
+  if (linksRow.childNodes.length) whereRow.appendChild(linksRow);
+
+  item.appendChild(title);
+  item.appendChild(meta);
+  item.appendChild(whereRow);
+  return item;
+}
+
+// year 내림차순 → date 내림차순 → JSON 순서
+function sortPubs(items) {
+  return items
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => {
+      if (b.p.year !== a.p.year) return b.p.year - a.p.year;
+      const bt = b.p._time ?? -Infinity;
+      const at = a.p._time ?? -Infinity;
+      if (bt !== at) return bt - at;
+      return a.i - b.i;
+    })
+    .map(({ p }) => p);
+}
+
 function renderPublications(itemsRaw) {
   const container = document.getElementById("pubContainer");
   if (!container) return;
@@ -248,16 +366,6 @@ function renderPublications(itemsRaw) {
   const regionSeg = document.getElementById("pubRegion");
   const typeSel = document.getElementById("pubType");
   const searchIn = document.getElementById("pubSearch");
-
-  const MARK_LABEL = {
-    "top-tier": "Top-tier",
-    "major": "Major",
-    "cs": "CS Outstanding",
-    "scie-q1": "SCIE Q1",
-    "scie": "SCIE",
-    "best-paper-award": "Best Paper Award",
-    "oral": "Oral"
-  };
 
   let state = { region: "", type: "", q: "" };
 
@@ -289,23 +397,8 @@ function renderPublications(itemsRaw) {
     });
 
     // group by year desc
-    const indexed = filtered.map((p, i) => ({ p, i }));
-
-    indexed.sort((a, b) => {
-      // 1) year 내림차순
-      if (b.p.year !== a.p.year) return b.p.year - a.p.year;
-    
-      // 2) date 내림차순(있는 것 우선)
-      const bt = b.p._time ?? -Infinity;
-      const at = a.p._time ?? -Infinity;
-      if (bt !== at) return bt - at;
-    
-      // 3) date가 같거나 없으면 JSON 순서 유지
-      return a.i - b.i;
-    });
-
     const byYear = new Map();
-    indexed.forEach(({ p }) => {
+    sortPubs(filtered).forEach((p) => {
       if (!byYear.has(p.year)) byYear.set(p.year, []);
       byYear.get(p.year).push(p);
     });
@@ -332,69 +425,7 @@ function renderPublications(itemsRaw) {
       const list = document.createElement("ul");
       list.className = "pub-list";
       
-      pubs.forEach(p => {
-        const item = document.createElement("li");
-        item.className = "pub-item";
-      
-        const title = document.createElement("div");
-        title.className = "pub-title";
-        title.innerHTML = p.title || "";
-      
-        const meta = document.createElement("div");
-        meta.className = "pub-meta";
-        meta.textContent = `${p.authors || ""}`;
-      
-        const where = document.createElement("div");
-        where.className = "pub-where";
-        const venuePart = p.venueDisplay || p.venue || "";
-        let metaPart = "";
-        if (p.type === "journal") {
-          const bits = [];
-          if (p.volume) bits.push(`vol. ${p.volume}`);
-          if (p.issue) bits.push(`no. ${p.issue}`);
-          if (p.pages) bits.push(`p. ${p.pages}`);
-          if (p.pubDate) bits.push(p.pubDate);
-          if (p.earlyAccess) bits.push("early access");
-          if (bits.length) metaPart = ", " + bits.join(", ");
-        }
-        where.innerHTML = `<b>${venuePart}</b><span class="pub-where-meta">${safeText(metaPart)}</span>`;
-
-        // marks (venue 옆으로)
-        const marksRow = document.createElement("div");
-        marksRow.className = "mark-row inline";
-        (p.marks || []).forEach(mk => {
-          const span = document.createElement("span");
-          mk = String(mk).toLowerCase();
-          span.className = `mark mark-${mk}`;
-          span.textContent = (MARK_LABEL && MARK_LABEL[mk]) ? MARK_LABEL[mk] : mk; // MARK_LABEL 쓰는 버전이면 유지
-          marksRow.appendChild(span);
-        });
-        
-        // links (venue 옆 끝에)
-        const linksRow = document.createElement("div");
-        linksRow.className = "pub-links inline";
-        (p.links || []).forEach(l => {
-          const a = document.createElement("a");
-          a.className = "pub-link";
-          a.textContent = l.label || "Link";
-          a.href = l.href || "#";
-          if (/^https?:\/\//.test(a.href)) { a.target = "_blank"; a.rel = "noopener"; }
-          linksRow.appendChild(a);
-        });
-        
-        // venue + marks + links 한 줄
-        const whereRow = document.createElement("div");
-        whereRow.className = "pub-where-row";
-        whereRow.appendChild(where);
-        if (marksRow.childNodes.length) whereRow.appendChild(marksRow);
-        if (linksRow.childNodes.length) whereRow.appendChild(linksRow);
-      
-        item.appendChild(title);
-        item.appendChild(meta);
-        item.appendChild(whereRow);
-      
-        list.appendChild(item);
-      });
+      pubs.forEach(p => list.appendChild(buildPubItem(p)));
       
       sec.appendChild(list);
       container.appendChild(sec);
@@ -425,6 +456,219 @@ function renderPublications(itemsRaw) {
   apply();
 }
 
+// 멤버 상세 패널용 id: members.json의 "id"가 있으면 우선, 없으면 이름으로 생성 (Myeongjin Kim → myeongjin-kim)
+function memberSlug(m) {
+  return String(m.id || m.name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+// members.json의 bio("• Topic: \nAI accelerator design, ...")에서 머리말을 떼어 연구 분야만 반환 ("topic" 필드가 있으면 우선)
+function memberInterests(m) {
+  return String(m.topic || m.bio || "").replace(/^\s*•?\s*topic\s*:?\s*/i, "").trim();
+}
+
+const CARD_ICONS = {
+  contact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  interests: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>'
+};
+
+function memberDetailHref(m) {
+  return `#${encodeURIComponent(memberSlug(m))}`;
+}
+
+// 상세 카드 이름 옆 아이콘 링크: members.json에 값이 있는 것만 표시
+const MEMBER_SOCIALS = [
+  { key: "homepage", label: "Homepage", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+  { key: "github", label: "GitHub", svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>' },
+  { key: "linkedin", label: "LinkedIn", svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>' },
+  { key: "scholar", label: "Google Scholar", svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.24 13.77 0 9.5 12 0l12 9.5-5.24 4.27A7.5 7.5 0 0 0 12 9.5a7.5 7.5 0 0 0-6.76 4.27zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>' },
+  { key: "email", label: "Email", svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>' }
+];
+
+// 멤버 상세 카드: 사진 + 이름/아이콘 링크 / Introduction / Education / Publications(자동 수집)
+function buildMemberDetail(m, pubsRaw, onClose) {
+  // 논문 저자 매칭용 이름 (aliases: 논문에 다르게 표기된 이름)
+  const names = [m.name, ...(m.aliases || [])].map(normalizeAuthorName);
+  const pubs = sortPubs((pubsRaw || []).map(normalizePub).filter((p) => splitAuthors(p.authors).some((a) => names.includes(a))));
+
+  const card = el("article", "card member-detail");
+
+  const close = el("button", "member-detail-close", "&times;");
+  close.type = "button";
+  close.setAttribute("aria-label", "Close");
+  close.addEventListener("click", onClose);
+  card.appendChild(close);
+
+  if (m.photo) {
+    const img = document.createElement("img");
+    img.className = "member-detail-photo";
+    img.src = m.photo;
+    img.alt = `${m.name} photo`;
+    card.appendChild(img);
+  } else {
+    card.appendChild(el("div", "avatar member-detail-photo"));
+  }
+
+  const body = el("div", "member-detail-body");
+  card.appendChild(body);
+
+  const name = el("h2", "member-detail-name");
+  name.textContent = m.name || "";
+  name.tabIndex = -1;
+  body.appendChild(name);
+  if (m.role) body.appendChild(el("div", "member-role", safeText(m.role)));
+
+  const socials = el("div", "member-socials");
+  MEMBER_SOCIALS.forEach(({ key, label, svg }) => {
+    const value = String(m[key] || "").trim();
+    if (!value) return;
+    const a = el("a", "member-social", svg);
+    a.href = key === "email" ? `mailto:${value}` : value;
+    a.title = key === "email" ? value : label;
+    a.setAttribute("aria-label", a.title);
+    if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+    socials.appendChild(a);
+  });
+  if (socials.childNodes.length) body.appendChild(socials);
+
+  const section = (title) => {
+    const sec = el("section", "member-detail-section");
+    sec.appendChild(el("h3", "", safeText(title)));
+    body.appendChild(sec);
+    return sec;
+  };
+
+  // ---- Introduction ----
+  if (m.about || memberInterests(m)) {
+    const p = el("p", "member-about");
+    p.textContent = m.about || memberInterests(m);
+    section("Introduction").appendChild(p);
+  }
+
+  // ---- Education ----
+  if (Array.isArray(m.education) && m.education.length) {
+    const ul = el("ul", "member-detail-list");
+    m.education.forEach((r) => {
+      const li = document.createElement("li");
+      li.textContent = r.desc || "";
+      if (r.period) li.appendChild(el("span", "muted", ` (${safeText(r.period)})`));
+      ul.appendChild(li);
+    });
+    section("Education").appendChild(ul);
+  }
+
+  // ---- Publications (publications.json에서 자동 수집) ----
+  if (pubs.length) {
+    const ul = el("ul", "pub-list member-detail-pubs");
+    pubs.forEach((p) => {
+      const item = buildPubItem(p, names);
+      item.querySelector(".pub-where")?.insertAdjacentHTML("beforeend", `<span class="pub-where-meta">, ${p.year}</span>`);
+      ul.appendChild(item);
+    });
+    section("Publications").appendChild(ul);
+  }
+
+  return card;
+}
+
+// 이름/사진 클릭 → URL이 #myeongjin-kim 으로 바뀌고, 클릭한 멤버가 있는 줄 바로 위에 상세 패널 표시 (링크 공유 가능)
+function initMemberDetail(members, pubs) {
+  const all = [...(members.students || []), ...(members.alumni || [])];
+  let host = null;   // 패널을 감싸는 요소 (그리드 안에서는 div, alumni 목록 안에서는 li)
+  let current = "";
+
+  // 열기: 높이 0 → 실제 높이로 펼침 / 닫기: 반대로 접은 뒤 제거
+  // 그리드 gap만큼 음수 margin에서 시작해야 줄 간격이 갑자기 생기지 않음
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rowGap = (node) => parseFloat(getComputedStyle(node.parentElement).rowGap) || 0;
+  const expand = (node) => {
+    if (reduceMotion()) return;
+    const gap = rowGap(node);
+    node.style.overflow = "hidden";
+    node.animate(
+      [{ height: "0px", opacity: 0, marginBottom: `${-gap}px` }, { height: `${node.scrollHeight}px`, opacity: 1, marginBottom: "0px" }],
+      { duration: 420, easing: "cubic-bezier(.2, .7, .2, 1)" }
+    ).finished.then(() => { node.style.overflow = ""; }).catch(() => {});
+  };
+  const collapse = (node) => {
+    if (!node) return;
+    if (reduceMotion()) { node.remove(); return; }
+    const gap = rowGap(node);
+    node.style.overflow = "hidden";
+    node.style.pointerEvents = "none";
+    node.animate(
+      [{ height: `${node.offsetHeight}px`, opacity: 1, marginBottom: "0px" }, { height: "0px", opacity: 0, marginBottom: `${-gap}px` }],
+      { duration: 280, easing: "cubic-bezier(.4, 0, .6, 1)", fill: "forwards" }
+    ).finished.then(() => node.remove()).catch(() => node.remove());
+  };
+
+  const hide = () => {
+    collapse(host);
+    host = null;
+    current = "";
+    document.querySelectorAll("[data-member].is-selected").forEach((n) => n.classList.remove("is-selected"));
+  };
+  const close = () => {
+    history.pushState(null, "", location.pathname + location.search);
+    hide();
+  };
+
+  // 같은 줄(화면상 같은 높이)에 있는 마지막 카드 뒤에 패널을 넣는다 → 클릭한 줄은 그대로, 아래 줄 멤버들만 패널 아래로
+  const place = () => {
+    const target = document.querySelector(`[data-member="${CSS.escape(current)}"]`);
+    if (!host || !target) return;
+    host.remove();
+    const container = target.parentElement;
+    const top = target.getBoundingClientRect().top;
+    const rowEnd = [...container.children].filter((c) => !c.classList.contains("member-detail-panel") && Math.abs(c.getBoundingClientRect().top - top) < 2).pop() || target;
+    container.insertBefore(host, rowEnd.nextSibling);
+  };
+
+  const show = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const m = id && all.find((x) => memberSlug(x) === id);
+    const target = m && document.querySelector(`[data-member="${CSS.escape(id)}"]`);
+    if (!target) { hide(); return; }
+
+    host?.remove();
+    host = el(target.tagName === "LI" ? "li" : "div", "member-detail-panel");
+    host.appendChild(buildMemberDetail(m, pubs, close));
+    current = id;
+    place();
+    expand(host);
+    document.querySelectorAll("[data-member]").forEach((n) => n.classList.toggle("is-selected", n.dataset.member === id));
+    if (scroll) {
+      // 펼쳐진 패널이 화면 아래로 잘리면, 클릭한 카드가 화면 위쪽에 오도록 스크롤
+      const headerGap = 24;
+      const panelBottom = host.getBoundingClientRect().top + host.scrollHeight;
+      if (panelBottom > window.innerHeight) {
+        const y = window.scrollY + target.getBoundingClientRect().top - headerGap;
+        window.scrollTo({ top: Math.min(y, window.scrollY + panelBottom - window.innerHeight + headerGap), behavior: "smooth" });
+      }
+      host.querySelector(".member-detail-name")?.focus({ preventScroll: true });
+    }
+  };
+
+  // 화면 폭이 바뀌어 한 줄의 카드 수가 달라지면 위치 다시 계산
+  let resizeTimer = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(place, 150);
+  });
+  // 카드 어디를 눌러도 열기 / 이미 열린 멤버를 다시 누르면 닫기
+  // (이메일 등 카드 안의 다른 링크는 원래 동작 유지, 글자를 드래그해 선택한 경우는 무시)
+  document.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-member]");
+    if (!item) return;
+    const link = e.target.closest("a");
+    if (link && !link.matches(".member-photo-link, .member-name-link")) return;
+    if (String(window.getSelection?.() || "")) return;
+    e.preventDefault();
+    if (item.dataset.member === current) close();
+    else location.hash = encodeURIComponent(item.dataset.member);
+  });
+  window.addEventListener("hashchange", () => show(true));
+  show(Boolean(location.hash));
+}
+
 function renderMembers(members) {
   const piGrid = document.getElementById("piGrid");
   const phdStudentGrid = document.getElementById("phdStudentGrid");
@@ -435,6 +679,7 @@ function renderMembers(members) {
   const renderCard = (m, type) => {
     const roleClass = `member-${type}`;
     const card = el("article", `member card glass ${roleClass}`);
+    if (type === "student") card.dataset.member = memberSlug(m);
 
     // Left avatar/photo (alumni - no)
     if (type !== "alumni") {
@@ -452,12 +697,29 @@ function renderMembers(members) {
         left = el("div", "avatar"); // 사진 없음 → CSS로 사람 실루엣 표시
       }
 
+      // 학생은 사진 클릭 시 상세 패널 열림
+      if (type === "student") {
+        const photoLink = el("a", "member-photo-link");
+        photoLink.href = memberDetailHref(m);
+        photoLink.setAttribute("aria-label", `${m.name} details`);
+        photoLink.appendChild(left);
+        left = photoLink;
+      }
+
       card.appendChild(left);
     }
 
     // Body
     const body = el("div", "");
-    body.appendChild(el("div", "card-title", safeText(m.name)));
+    const titleEl = el("div", "card-title");
+    if (type === "student") {
+      const nameLink = el("a", "member-name-link", safeText(m.name));
+      nameLink.href = memberDetailHref(m);
+      titleEl.appendChild(nameLink);
+    } else {
+      titleEl.textContent = m.name || "";
+    }
+    body.appendChild(titleEl);
 
     if (m.role) {
       const roleLine = document.createElement("div");
@@ -465,13 +727,35 @@ function renderMembers(members) {
       roleLine.textContent = m.role;   // safeText 말고 textContent
       body.appendChild(roleLine);
     }
-    if (m.bio) {
+    if (type === "student") {
+      // 역할 아래: 아이콘 + 제목, 그 아래 들여쓴 내용
+      const cardSection = (icon, label, content) => {
+        const sec = el("div", "member-card-section");
+        sec.appendChild(el("div", "member-card-label", `${icon}<span>${safeText(label)}</span>`));
+        content.classList.add("member-card-value");
+        sec.appendChild(content);
+        body.appendChild(sec);
+      };
+      const interests = memberInterests(m);
+      if (interests) {
+        // 쉼표로 나뉜 분야를 한 줄에 하나씩 (쉼표는 표시하지 않음)
+        const p = el("p");
+        interests.split(/,\s*/).forEach((item) => p.appendChild(el("span", "member-interest", safeText(item))));
+        cardSection(CARD_ICONS.interests, "Research Interests", p);
+      }
+      if (m.email) {
+        const a = el("a", "", safeText(m.email));
+        a.href = `mailto:${m.email}`;
+        cardSection(CARD_ICONS.contact, "Contact", a);
+      }
+    }
+    if (type !== "student" && m.bio) {
       const bioLine = document.createElement("p");
       bioLine.className = "muted member-bio";
       bioLine.textContent = m.bio;     // \n / • / 공백 들여쓰기 그대로
       body.appendChild(bioLine);
     }
-    if (m.email) {
+    if (type !== "student" && m.email) {
       const emailRow = document.createElement("div");
       emailRow.className = "member-email";
       const a = document.createElement("a");
@@ -533,13 +817,18 @@ function renderMembers(members) {
     (members.alumni || []).forEach((m) => {
       const li = document.createElement("li");
       li.className = "alumni-item";
-  
+      li.dataset.member = memberSlug(m);
+
       const top = document.createElement("div");
       top.className = "alumni-top";
   
       const name = document.createElement("div");
       name.className = "alumni-name";
-      name.textContent = m.name || "";
+      const nameLink = document.createElement("a");
+      nameLink.className = "member-name-link";
+      nameLink.href = memberDetailHref(m);
+      nameLink.textContent = m.name || "";
+      name.appendChild(nameLink);
   
       const meta = document.createElement("div");
       meta.className = "alumni-meta muted";
@@ -930,8 +1219,11 @@ async function main() {
     ]);
     initHeroCarousel(selectHeroSlides(researchRaw, galleryRaw));
   } else if (page === "members") {
-    const members = await fetchJSON("data/members.json");
+    const [members, pubs] = await Promise.all([
+      fetchJSON("data/members.json"), fetchJSON("data/publications.json")
+    ]);
     renderMembers(members);
+    initMemberDetail(members, pubs);
   } else if (page === "research") {
     const research = await fetchJSON("data/research.json");
     renderResearch(research);

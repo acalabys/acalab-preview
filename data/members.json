@@ -32,7 +32,7 @@
     {
       "name": "Yeonsik Park",
       "role": "Ph.D. Candidate",
-      "bio": "• Topic: \nLLM acceleration and quantization",
+      "bio": "• Topic: \nLLM acceleration and quantization, Temp",
       "email": "howoldpark@yonsei.ac.kr",
       "photo": "assets/img/members/yspark.jpg",
       "links": []
@@ -43,6 +43,7 @@
       "bio": "• Topic: \nAI accelerator design, LLM acceleration",
       "email": "hsyoun2222@khu.ac.kr",
       "photo": "assets/img/members/hskim.jpg",
+      "aliases": ["Hyeonsung Kim"],
       "links": []
     },
     {
@@ -51,7 +52,17 @@
       "bio": "• Topic: \nLLM acceleration, SW-HW Co-design",
       "email": "kimj@khu.ac.kr",
       "photo": "assets/img/members/mjkim.jpg",
-      "links": []
+      "links": [],
+      "about": "[TEST] 자기소개 예시입니다.\nLLM 가속과 SW-HW Co-design을 연구하고 있습니다.\n\n• 관심 분야: Low-precision number format, LLM inference accelerator\n• 줄바꿈(\\n)과 • 기호가 그대로 표시됩니다.",
+      "homepage": "https://example.com/",
+      "github": "https://github.com/",
+      "linkedin": "https://www.linkedin.com/",
+      "scholar": "https://scholar.google.com/",
+      "aliases": ["[TEST] M. Kim"],
+      "education": [
+        { "desc": "[TEST] M.S., School of Electrical and Electronic Engineering, Yonsei University", "period": "Mar 2025 – Present" },
+        { "desc": "[TEST] B.S., Department of Electronic Engineering, Kyung Hee University", "period": "Mar 2019 – Feb 2025" }
+      ]
     },
     {
       "name": "Bugun Hwang",
@@ -88,7 +99,7 @@
     {
       "name": "Soomin Nam",
       "role": "M.S./Ph.D. Integrated",
-      "bio": "• Topic: \nLLM acceleration",
+      "bio": "• Topic: \nLLM acceleration, Temp",
       "email": "sarahsmnam@yonsei.ac.kr",
       "photo": "assets/img/members/smnam.jpg",
       "links": []
