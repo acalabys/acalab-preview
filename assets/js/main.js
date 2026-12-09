@@ -177,6 +177,13 @@ function researchVenuesHtml(it) {
 }
 
 function researchBodyHtml(it) {
+  if (it.kind === "topic") {
+    const pts = (it.points || []).map((x) => `<li>${safeText(x)}</li>`).join("");
+    const rel = (it.related || []).map((r) => `<li><button type="button" class="rh-goto" data-goto="${r.idx}">${safeText(r.name)} →</button></li>`).join("");
+    return `<p class="rh-lead">${safeText(it.desc || "")}</p>
+      ${pts ? `<h4 class="rh-sub">What we do</h4><ul class="rh-list">${pts}</ul>` : ""}
+      ${rel ? `<h4 class="rh-sub">Related research</h4><ul class="rh-list rh-related">${rel}</ul>` : ""}`;
+  }
   const li = (arr) => (arr || []).map((x) => `<li>${safeText(x)}</li>`).join("");
   const summary = li(it.summary);
   const refs = li(it.refs);
@@ -227,7 +234,7 @@ function getResearchModal() {
     const it = items[current];
     $("rhImg").src = it.img;
     $("rhImg").alt = it.name || it.title || "";
-    $("rhGroup").textContent = it.branch ? [it.branch, it.target].filter(Boolean).join(" · ") : (it.group || "");
+    $("rhGroup").textContent = it.kicker || it.group || "";
     $("rhTitle").textContent = it.name || it.title || "";
     $("rhBody").innerHTML = researchBodyHtml(it);
     $("rhCount").textContent = items.length > 1 ? `${current + 1} / ${items.length}` : "";
@@ -276,6 +283,10 @@ function getResearchModal() {
     if (e.target.closest("[data-close]")) close();
   });
   $("rhMore").addEventListener("click", close);
+  $("rhBody").addEventListener("click", (e) => {
+    const g = e.target.closest("[data-goto]");
+    if (g) show(Number(g.dataset.goto), true);
+  });
   $("rhPrev").addEventListener("click", () => show(current - 1, true));
   $("rhNext").addEventListener("click", () => show(current + 1, true));
   document.addEventListener("keydown", (e) => {
@@ -314,30 +325,18 @@ function initHighlightModal(research) {
 }
 
 // Research 페이지: 분류(Algorithm / Circuits / Architecture) 그림을 세로로 놓고,
-// 박스에 마우스를 올리면 가지(branch: LLM Quantization, Data Formats 등)가 뻗는다.
-// 가지를 누르면 그 연구가 팝업으로 열리고, 팝업 안에서 같은 분류의 다른 연구로 넘길 수 있다.
+// 박스에 마우스를 올리면 연구 키워드 가지(ASIC, ANNS, VLA 등, data/site.json의 branches)가 뻗는다.
+// 가지를 누르면 팝업: 첫 장은 그 키워드 소개, 다음 장부터 관련 연구(research.json의 topics에 그 키워드가 있는 것).
 function renderResearchPage(research, site) {
   const wrap = document.getElementById("researchCats");
   if (!wrap || !Array.isArray(research)) return;
 
   const cats = ((site && site.hero && site.hero.highlights) || [])
     .map((h) => ({ ...h, items: research.filter((r) => r.highlight === h.title) }))
-    .filter((c) => c.items.length);
+    .filter((c) => c.items.length || (c.branches || []).length);
 
   wrap.innerHTML = "";
   cats.forEach((c) => {
-    // 같은 branch 이름의 연구는 가지 하나로 묶는다 (누르면 그중 첫 연구부터)
-    const branches = [];
-    c.items.forEach((it, i) => {
-      const key = it.branch || it.name || it.title || "";
-      let b = branches.find((x) => x.key === key);
-      if (!b) {
-        b = { key, target: it.target || "", first: i, names: [] };
-        branches.push(b);
-      }
-      b.names.push(it.name || it.title || "");
-    });
-
     const row = el("section", "rt-row");
     row.id = c.id || "";
     row.innerHTML = `
@@ -353,19 +352,29 @@ function renderResearchPage(research, site) {
         <ul class="rt-branches"></ul>
       </div>`;
     const ul = row.querySelector(".rt-branches");
-    branches.forEach((b, bi) => {
+    (c.branches || []).forEach((b, bi) => {
       const li = el("li", "rt-branch");
       li.style.setProperty("--i", bi);
       const btn = el("button", "rt-node");
       btn.type = "button";
       btn.innerHTML = `
-        ${b.target ? `<span class="rt-target">${safeText(b.target)}</span>` : ""}
-        <span class="rt-node-text">
-          <span class="rt-node-name">${safeText(b.key)}</span>
-          <span class="rt-node-sub">${safeText(b.names.join(" · "))}</span>
-        </span>
+        <span class="rt-node-name">${safeText(b.name)}</span>
+        <span class="rt-node-sub">${safeText(b.desc || "")}</span>
         <span class="rt-arrow" aria-hidden="true">→</span>`;
-      btn.addEventListener("click", () => getResearchModal().open(c.title, c.items, b.first, btn, null));
+      btn.addEventListener("click", () => {
+        // 관련 연구는 모든 분야에서 찾는다 (예: Low-Power는 여러 연구에 걸침)
+        const rel = research.filter((r) => (r.topics || []).includes(b.name));
+        const topic = {
+          kind: "topic",
+          img: c.imgLight || c.img,
+          kicker: "Research Topic",
+          title: b.name,
+          desc: b.desc,
+          points: b.points,
+          related: rel.map((r, i) => ({ name: r.name || r.title || "", idx: i + 1 })),
+        };
+        getResearchModal().open(`${c.title} · ${b.name}`, [topic, ...rel], 0, btn, null);
+      });
       li.appendChild(btn);
       ul.appendChild(li);
     });

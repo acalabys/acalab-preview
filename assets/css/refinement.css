@@ -197,12 +197,10 @@ h3 { font-size: 1.2rem; }
 .rt-branch:first-child::after { top: 50%; }
 .rt-branch:last-child::after { bottom: 50%; }
 .rt-branch:only-child::after { display: none; }
-.rt-node { display: flex; align-items: center; gap: 14px; width: min(100%, 520px); padding: 11px 16px 11px 11px; border: 1px solid #5fd4ff55; border-radius: 10px; background: #0b2a5ccc; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: opacity .3s ease calc(.34s + var(--i) * .08s), transform .3s ease calc(.34s + var(--i) * .08s), border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.rt-node { display: flex; align-items: center; gap: 16px; width: min(100%, 560px); padding: 10px 16px; border: 1px solid #5fd4ff55; border-radius: 10px; background: #0b2a5ccc; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: opacity .3s ease calc(.34s + var(--i) * .08s), transform .3s ease calc(.34s + var(--i) * .08s), border-color .18s ease, background .18s ease, box-shadow .18s ease; }
 .rt-node:hover, .rt-node:focus-visible { border-color: var(--cy2); background: #0f3570; box-shadow: 0 0 0 1px #8af3ff55, 0 0 22px #2a7be088; outline: none; }
-.rt-target { flex-shrink: 0; min-width: 92px; padding: 5px 8px; border-radius: 6px; background: linear-gradient(135deg, #8af3ff, #1f7ae0); color: #04112a; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
-.rt-node-text { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
-.rt-node-name { font-size: 1.0625rem; font-weight: 600; line-height: 1.35; }
-.rt-node-sub { font-size: .8125rem; line-height: 1.45; color: #9fc0ea; }
+.rt-node-name { flex-shrink: 0; min-width: 150px; font-family: "Space Grotesk", var(--font); font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; color: var(--cy2); }
+.rt-node-sub { flex: 1; min-width: 0; font-size: .875rem; line-height: 1.45; color: #9fc0ea; }
 .rt-arrow { flex-shrink: 0; color: var(--cy2); font-size: 1.1rem; transition: transform .18s ease; }
 .rt-node:hover .rt-arrow, .rt-node:focus-visible .rt-arrow { transform: translateX(4px); }
 /* 마우스가 있는 넓은 화면: 처음엔 가지를 접어두고, 박스에 올리면(또는 키보드로 들어오면) 펼침 */
@@ -228,9 +226,9 @@ h3 { font-size: 1.2rem; }
   .rt-branch::after { left: -23px; }
 }
 @media (max-width: 560px) {
-  .rt-node { gap: 10px; padding: 10px 12px 10px 10px; }
-  .rt-target { min-width: 0; font-size: .6875rem; }
-  .rt-node-name { font-size: 1rem; }
+  .rt-node { flex-wrap: wrap; gap: 2px 10px; padding: 9px 12px; }
+  .rt-node-sub { flex-basis: calc(100% - 30px); order: 3; font-size: .8125rem; }
+  .rt-node-name { flex: 1; min-width: 0; font-size: 1.0625rem; }
 }
 /* 테마에 맞는 그림만 보이기 (라이트 그림 / 다크 그림) */
 [data-theme="dark"] .theme-img-light { display: none !important; }
@@ -250,7 +248,13 @@ h3 { font-size: 1.2rem; }
 :root:not([data-theme="dark"]) .rt-branches::before, :root:not([data-theme="dark"]) .rt-branch::before, :root:not([data-theme="dark"]) .rt-branch::after { box-shadow: 0 0 6px #1f6fd655; }
 :root:not([data-theme="dark"]) .rt-node { border-color: #1f6fd640; background: #ffffffd9; color: #0d2c5a; }
 :root:not([data-theme="dark"]) .rt-node:hover, :root:not([data-theme="dark"]) .rt-node:focus-visible { border-color: var(--cy2); background: #fff; box-shadow: 0 0 0 1px #168fd833, 0 8px 22px #1452b826; }
-:root:not([data-theme="dark"]) .rt-target { background: linear-gradient(135deg, #2f86ea, #1452b8); color: #fff; }
+:root:not([data-theme="dark"]) .rt-node-name { color: #1452b8; }
+/* 팝업의 연구 주제(topic) 장 */
+.rh-lead { margin: 0 0 6px; font-size: 1.0625rem; font-weight: 500; line-height: 1.55; color: var(--text, #0d2c5a); }
+.rh-related { list-style: none; padding-left: 0; }
+.rh-goto { padding: 2px 0; border: 0; background: none; color: #1f6fd6; font: inherit; font-weight: 500; text-align: left; cursor: pointer; }
+.rh-goto:hover, .rh-goto:focus-visible { text-decoration: underline; }
+[data-theme="dark"] .rh-goto { color: #8af3ff; }
 [data-theme="dark"] .rh-sub { color: #9fc0ea; }
 
 /* Interior pages share the same typographic and spacing system. */
