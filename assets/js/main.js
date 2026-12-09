@@ -167,11 +167,10 @@ function renderHero(site) {
 
 // ===== Research 팝업 (홈 하이라이트와 Research 카드가 같이 씀) =====
 // 내용은 모두 data/research.json에서 온다. "highlight" 값이 분류(AI Accelerator 등)다.
-// 학회 배지(채운 칩) + 태그(테두리 칩, 예: Algorithm co-design)
+// 태그(테두리 칩, 예: Algorithm co-design). 학회 배지(venues)는 데이터에만 두고 화면에는 안 보임
 function researchVenuesHtml(it) {
-  const v = (it.venues || []).map((x) => `<span class="rs-venue">${safeText(x)}</span>`).join("");
   const t = (it.tags || []).map((x) => `<span class="rs-tag">${safeText(x)}</span>`).join("");
-  return v || t ? `<span class="rs-venues">${v}${t}</span>` : "";
+  return t ? `<span class="rs-venues">${t}</span>` : "";
 }
 
 function researchBodyHtml(it) {
