@@ -145,8 +145,9 @@ h3 { font-size: 1.2rem; }
 .pub-marks { display: flex; flex-wrap: wrap; gap: 6px; }
 .pub-badge-row .pub-links { margin: 0 0 0 auto; }
 .pub-badge-row .mark, .pub-badge-row .pub-link { padding: 3px 8px; font-size: .75rem; line-height: 1.5; border-radius: 3px; }
-/* Top-tier 배지: 사이트 파랑과 구분되는 보라 톤 */
-.mark-top-tier { background: #f1ecff; border-color: #cbbcf3; color: #4b2a96; }
+/* Top-tier: 사이트 남색으로 채운 배지 (가장 눈에 띄게) / CS Outstanding: 로고 하늘색 계열 */
+.mark-top-tier { background: #123b78; border-color: #123b78; color: #fff; }
+.mark-cs { background: #e2f5fb; border-color: #9fd6e8; color: #0b5a74; }
 .pub-detail { min-width: 0; }
 .members-sections { gap: 44px; }
 .block-head { margin-bottom: 18px; }
@@ -448,7 +449,8 @@ a.member-card-value:hover { color: var(--blue); }
 [data-theme="dark"] img[src*="assets/img/research"] { background: #fff; border-radius: 6px; padding: 6px; }
 /* 논문 배지 */
 [data-theme="dark"] .mark { background: #ffffff0d; }
-[data-theme="dark"] .mark-top-tier { background: #2a1f4d; border-color: #5b45a0; color: #d4c6ff; }
+[data-theme="dark"] .mark-top-tier { background: #2f62b8; border-color: #4a7fd6; color: #fff; }
+[data-theme="dark"] .mark-cs { background: #0f3340; border-color: #22708a; color: #9fe3f5; }
 [data-theme="dark"] .mark-scie-q1 { background: #15321f; border-color: #2f6b44; color: #a6e3b8; }
 [data-theme="dark"] .mark-major { background: #3a2a12; border-color: #7a5a25; color: #f5cf8e; }
 [data-theme="dark"] .mark-best-paper-award { background: #3f1616; border-color: #b33a3a; color: #ffb4b4; }
