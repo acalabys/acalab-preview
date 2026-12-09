@@ -141,6 +141,11 @@ h3 { font-size: 1.2rem; }
 .pub-year .pub-item { border-bottom-color: #c9d5e4; }
 [data-theme="dark"] .pub-year .pub-list { border-top: 2px solid #4a6a99; }
 [data-theme="dark"] .pub-year .pub-item { border-bottom-color: #2c4266; }
+/* News: Publications와 같은 구분선 */
+#newsList { border-top: 1px solid #9cb0c9; }
+#newsList .news-card.card { border-bottom-color: #c9d5e4; }
+[data-theme="dark"] #newsList { border-top: 2px solid #4a6a99; }
+[data-theme="dark"] #newsList .news-card.card { border-bottom-color: #2c4266; }
 .pub-item { padding: 25px 0; }
 .pub-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.5; }
 .pub-meta { font-size: .9375rem; margin-top: 8px; }
