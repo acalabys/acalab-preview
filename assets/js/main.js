@@ -47,6 +47,34 @@ function setupMobileNav() {
   });
 }
 
+// 헤더 오른쪽 끝 해/달 버튼: 라이트 ↔ 다크 전환, 선택은 브라우저에 저장
+// (처음 방문 시 테마는 각 페이지 <head>의 짧은 스크립트가 OS 설정을 보고 먼저 정함)
+function setupThemeToggle() {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  const root = document.documentElement;
+  if (!root.dataset.theme) root.dataset.theme = "light";
+
+  const btn = el("button", "theme-toggle",
+    '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+    '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>');
+  btn.type = "button";
+  const label = () => {
+    const dark = root.dataset.theme === "dark";
+    btn.title = dark ? "Light mode" : "Dark mode";
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(dark));
+  };
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* 저장 불가(사생활 보호 모드 등)면 이번 페이지에만 적용 */ }
+    label();
+  });
+  label();
+  const menu = document.getElementById("nav-menu");
+  if (menu) menu.after(btn); else nav.appendChild(btn);
+}
+
 function applySiteBranding(site) {
   const mark = document.getElementById("brandMark");
   const name = document.getElementById("brandName");
@@ -1204,6 +1232,7 @@ function initHeroCarousel(items) {
 async function main() {
   setYear();
   setupMobileNav();
+  setupThemeToggle();
 
   const site = await fetchJSON("data/site.json");
   applySiteBranding(site);

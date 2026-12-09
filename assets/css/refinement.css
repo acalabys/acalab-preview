@@ -393,3 +393,66 @@ a.member-card-value:hover { color: var(--blue); }
   .pi-side { position: static; }
   .pi-side-photo { max-width: 260px; }
 }
+/* ===== Dark mode (html[data-theme="dark"], 헤더의 해/달 버튼으로 전환) ===== */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1726;
+  --bg-soft: #122036;
+  --card: #132238;
+  --card-soft: #182a44;
+  --line: #26395a;
+  --text: #e3eaf5;
+  --muted: #9aabc3;
+  --blue: #7fb2ff;
+  --blue-dark: #b5cff5;
+  --blue-light: #9cc5ff;
+  --blue-soft: #1a2d4d;
+  --shadow: none;
+}
+[data-theme="dark"] .skip-link,
+[data-theme="dark"] .member,
+[data-theme="dark"] .highlight-link,
+[data-theme="dark"] .seg-btn.active,
+[data-theme="dark"] .input,
+[data-theme="dark"] .select { background: var(--card); }
+[data-theme="dark"] .pub-list { background: transparent; }
+[data-theme="dark"] .footer { background: #0a1322; }
+[data-theme="dark"] .page-head { border-bottom-color: #2b4166; }
+[data-theme="dark"] .link, [data-theme="dark"] .details-link { border-bottom-color: #3d5a86; }
+[data-theme="dark"] .btn:hover { background: #1d3355; border-color: #3c5a85; }
+[data-theme="dark"] .badge, [data-theme="dark"] .overview-kicker { border-color: var(--line); }
+[data-theme="dark"] .news-date { color: #8fb0dc; }
+[data-theme="dark"] .news-card p.muted strong { color: #c9dbf5; }
+[data-theme="dark"] .pub-where { color: #9fb6d6; }
+[data-theme="dark"] .split-media { background: #ffffff0a; }
+[data-theme="dark"] .member-email { background: transparent; }
+[data-theme="dark"] .member-role, [data-theme="dark"] .member-card-label { color: #9dbbe3; }
+[data-theme="dark"] .member-pi { background: var(--bg-soft); }
+[data-theme="dark"] .member-student, [data-theme="dark"] .pi-wrap .card { background: var(--card); border-color: var(--line); }
+[data-theme="dark"] .member-student:hover { border-color: #4a6c9c; }
+[data-theme="dark"] .member-detail { background: #172a46; border-color: #3a5683; }
+[data-theme="dark"] .member-detail .member-detail-section h3,
+[data-theme="dark"] .member-detail .pub-item { border-bottom-color: #2c4266; }
+[data-theme="dark"] .member-detail-close,
+[data-theme="dark"] .member-social { background: var(--card); }
+[data-theme="dark"] .member-social:hover { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
+[data-theme="dark"] .pi-wrap .pub-link { background: var(--card-soft); }
+/* 논문 배지 */
+[data-theme="dark"] .mark { background: #ffffff0d; }
+[data-theme="dark"] .mark-top-tier { background: #1b2f55; border-color: #3a5a9a; color: #b9d0ff; }
+[data-theme="dark"] .mark-scie-q1 { background: #15321f; border-color: #2f6b44; color: #a6e3b8; }
+[data-theme="dark"] .mark-major { background: #3a2a12; border-color: #7a5a25; color: #f5cf8e; }
+[data-theme="dark"] .mark-best-paper-award { background: #3f1616; border-color: #b33a3a; color: #ffb4b4; }
+
+/* 해/달 전환 버튼 (main.js가 헤더에 추가) */
+.nav-menu { margin-left: auto; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 1px solid #ffffff2e; border-radius: 50%; background: transparent; color: #d5e2f5; }
+.theme-toggle:hover { color: #fff; border-color: #a7cbff; background: #ffffff14; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (max-width: 860px) {
+  .nav-toggle { margin-left: auto; }
+}
