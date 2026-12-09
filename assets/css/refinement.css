@@ -148,7 +148,7 @@ h3 { font-size: 1.2rem; }
 [data-theme="dark"] #newsList { border-top: 2px solid #4a6a99; }
 [data-theme="dark"] #newsList .news-card.card { border-bottom-color: #2c4266; }
 .pub-item { padding: 25px 0; }
-.pub-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.5; }
+.pub-title { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.5; }
 .pub-meta { font-size: .9375rem; margin-top: 8px; }
 .pub-where { font-size: .875rem; font-style: normal; font-weight: 500; color: #3e5a7c; }
 .pub-where b { font-weight: 500; }
