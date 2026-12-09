@@ -54,11 +54,11 @@ h3 { font-size: 1.2rem; }
 .nav { min-height: 88px; gap: 24px; }
 .brand { gap: 16px; min-width: 0; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 121px; height: 56px; border-radius: 0; flex-shrink: 0; }
+.brand-mark { width: 108px; height: 50px; border-radius: 0; flex-shrink: 0; }
 .brand-name { font-size: .875rem; font-weight: 500; letter-spacing: .015em; line-height: 1.5; max-width: 210px; }
 /* "Algorithm, Circuits, Architecture" 워드마크 이미지 (assets/img/aca-wordmark.png) */
 .nav-menu { gap: 64px; }
-.nav-menu a { padding: 29px 0 27px; border-radius: 0; font-size: .875rem; font-weight: 500; color: #d5e2f5; border-bottom: 2px solid transparent; }
+.nav-menu a { padding: 29px 0 27px; border-radius: 0; font-size: .9375rem; font-weight: 500; color: #d5e2f5; border-bottom: 2px solid transparent; }
 .nav-menu a.active, .nav-menu a:hover { background: transparent; color: white; border-bottom-color: #a7cbff; }
 .nav-toggle { border-radius: 5px; min-height: 44px; font-size: .875rem; }
 
