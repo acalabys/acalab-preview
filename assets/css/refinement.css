@@ -99,7 +99,7 @@ h3 { font-size: 1.2rem; }
 .section-head h2 { margin: 0; }
 .card-list { gap: 0; border-top: 1px solid var(--line); }
 .news-card.card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; padding: 23px 0 !important; }
-.news-row { gap: 28px; align-items: baseline; }
+.news-row { gap: 28px; align-items: center; } /* 날짜를 본문 높이의 가운데에 */
 .news-date { width: 108px; font-size: .8125rem; color: #41638d; font-variant-numeric: tabular-nums; letter-spacing: .015em; }
 .news-date .pill { background: none; border: 0; padding: 0; border-radius: 0; }
 .news-date b { font-weight: 500; }
@@ -262,7 +262,7 @@ h3 { font-size: 1.2rem; }
   .hero h1 { font-size: 2.5rem; }
   .lead { font-size: 1rem; }
   .carousel-stage img { height: 250px; }
-  .news-row { flex-direction: column; gap: 6px; }
+  .news-row { flex-direction: column; align-items: flex-start; gap: 6px; }
   .news-date { width: auto; }
   .news-card.card { padding: 20px 0 !important; }
   .news-card .link { margin-left: 0; }
