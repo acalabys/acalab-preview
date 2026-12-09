@@ -149,6 +149,8 @@ function renderHero(site) {
       const link = document.createElement("a");
       link.href = "research.html";
       link.className = "highlight-link";
+      link.dataset.highlight = h.title || "";
+      link.setAttribute("aria-label", `${h.title || "Research"} 연구 보기`);
 
       const img = document.createElement("img");
       img.src = h.img;
@@ -161,6 +163,160 @@ function renderHero(site) {
       hg.appendChild(link);
     });
   }
+}
+
+// ===== Research Highlights 팝업 =====
+// 홈 하단 하이라이트(AI Accelerator 등)를 누르면 research.json의 "highlight"가 같은 연구들을
+// 팝업으로 하나씩 보여준다. 설명/참고문헌은 research1.html, research2.html에서 그대로 읽어온다.
+const RESEARCH_DETAIL_PAGES = ["research1.html", "research2.html"];
+let researchDetailsPromise = null;
+
+function loadResearchDetails() {
+  if (!researchDetailsPromise) {
+    researchDetailsPromise = Promise.all(RESEARCH_DETAIL_PAGES.map(async (page) => {
+      try {
+        const res = await fetch(page, { cache: "no-cache" });
+        if (!res.ok) return [];
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        return [...doc.querySelectorAll("main .split")].map((split) => {
+          const img = split.querySelector(".split-media img");
+          const head = split.previousElementSibling;
+          const body = split.querySelector(".split-body");
+          if (!img || !body) return null;
+          return {
+            img: img.getAttribute("src"),
+            title: head && head.classList.contains("subtopic-head") ? head.textContent.trim() : "",
+            body: body.innerHTML,
+            page,
+          };
+        }).filter(Boolean);
+      } catch (e) {
+        return [];
+      }
+    })).then((lists) => new Map(lists.flat().map((d) => [d.img, d])));
+  }
+  return researchDetailsPromise;
+}
+
+function initHighlightModal(research) {
+  const grid = document.getElementById("highlightsGrid");
+  if (!grid || !Array.isArray(research)) return;
+
+  const modal = el("div", "rh-modal");
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `
+    <div class="rh-backdrop" data-close="1"></div>
+    <div class="rh-panel" role="dialog" aria-modal="true" aria-labelledby="rhTitle">
+      <div class="rh-top">
+        <div class="rh-kicker"><span id="rhCategory"></span><span class="rh-count" id="rhCount"></span></div>
+        <button class="rh-close" type="button" aria-label="닫기" data-close="1">×</button>
+      </div>
+      <div class="rh-slide" id="rhSlide">
+        <div class="rh-media"><img id="rhImg" alt="" /></div>
+        <div class="rh-text">
+          <h3 class="rh-title" id="rhTitle"></h3>
+          <div class="rh-body" id="rhBody"></div>
+          <a class="rh-more" id="rhMore" href="research.html">Details →</a>
+        </div>
+      </div>
+      <div class="rh-nav">
+        <button class="rh-arrow" id="rhPrev" type="button" aria-label="이전 연구">←</button>
+        <div class="rh-dots" id="rhDots"></div>
+        <button class="rh-arrow" id="rhNext" type="button" aria-label="다음 연구">→</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+
+  const $ = (id) => modal.querySelector("#" + id);
+  const slide = $("rhSlide");
+  let items = [];
+  let current = 0;
+  let lastFocus = null;
+
+  const show = (idx, animate) => {
+    current = (idx + items.length) % items.length;
+    const it = items[current];
+    $("rhImg").src = it.img;
+    $("rhImg").alt = it.title;
+    $("rhTitle").textContent = it.title;
+    $("rhBody").innerHTML = it.body;
+    $("rhMore").href = it.link;
+    $("rhCount").textContent = items.length > 1 ? `${current + 1} / ${items.length}` : "";
+    [...$("rhDots").children].forEach((d, i) => d.classList.toggle("active", i === current));
+    slide.scrollTop = 0;
+    modal.querySelector(".rh-panel").scrollTop = 0;
+    if (animate) {
+      slide.classList.remove("rh-enter");
+      void slide.offsetWidth; // 애니메이션 다시 시작
+      slide.classList.add("rh-enter");
+    }
+  };
+
+  const open = async (category, opener) => {
+    const details = await loadResearchDetails();
+    items = research.filter((r) => r.highlight === category).map((r) => {
+      const d = details.get(r.img);
+      return {
+        img: r.img,
+        title: (d && d.title) || r.title || "",
+        body: d ? d.body : `<p class="muted">${safeText(r.caption || "")}</p>`,
+        link: d ? d.page : (r.link || "research.html"),
+      };
+    });
+    if (!items.length) { location.href = "research.html"; return; }
+
+    lastFocus = opener || document.activeElement;
+    $("rhCategory").textContent = category;
+    const dots = $("rhDots");
+    dots.innerHTML = "";
+    items.forEach((_, i) => {
+      const b = el("button", "rh-dot");
+      b.type = "button";
+      b.setAttribute("aria-label", `${i + 1}번째 연구`);
+      b.addEventListener("click", () => show(i, true));
+      dots.appendChild(b);
+    });
+    modal.classList.toggle("single", items.length < 2);
+    show(0, false);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    modal.querySelector(".rh-close").focus();
+  };
+
+  const close = () => {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+
+  grid.addEventListener("click", (e) => {
+    const link = e.target.closest(".highlight-link");
+    if (!link || !link.dataset.highlight) return;
+    e.preventDefault();
+    open(link.dataset.highlight, link);
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) close();
+  });
+  $("rhPrev").addEventListener("click", () => show(current - 1, true));
+  $("rhNext").addEventListener("click", () => show(current + 1, true));
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft" && items.length > 1) show(current - 1, true);
+    else if (e.key === "ArrowRight" && items.length > 1) show(current + 1, true);
+  });
+  // 휴대폰: 좌우로 밀어서 넘기기
+  let touchX = null;
+  slide.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  slide.addEventListener("touchend", (e) => {
+    if (touchX === null || items.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1), true);
+  });
 }
 
 function renderNews(news) {
@@ -1278,6 +1434,7 @@ async function main() {
       fetchJSON("data/gallery.json"), fetchJSON("data/research.json")
     ]);
     initHeroCarousel(selectHeroSlides(researchRaw, galleryRaw));
+    initHighlightModal(researchRaw);
   } else if (page === "members") {
     const [members, pubs] = await Promise.all([
       fetchJSON("data/members.json"), fetchJSON("data/publications.json")
