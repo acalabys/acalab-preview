@@ -196,6 +196,10 @@ h3 { font-size: 1.2rem; }
 .clean-list { line-height: 1.85; }
 .ref-paper { font-size: .875rem; }
 .gallery-grid { gap: 32px 28px; }
+/* Gallery: 연도별 섹션 (Publications와 같은 박스) */
+.gallery-year { padding-bottom: 28px; }
+.gallery-year:first-child { margin-top: 0; }
+@media (max-width: 560px) { .gallery-year { padding-bottom: 20px; } }
 .gallery-item { border: 0; box-shadow: none; border-radius: 5px 5px 0 0; }
 .gallery-item:hover { transform: none; }
 .gallery-cap { padding: 16px 0 0; }

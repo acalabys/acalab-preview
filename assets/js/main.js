@@ -984,8 +984,29 @@ function renderGallery(items) {
       const matchCat = !activeCategory || it.category === activeCategory;
       return matchQ && matchT && matchCat;
     });
+    // 최신순 정렬 (라이트박스 이전/다음 순서도 화면 순서와 같게)
+    filtered.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
 
     grid.innerHTML = "";
+    // Publications처럼 연도별 섹션으로 묶기
+    const yearGrids = new Map();
+    const gridFor = (it) => {
+      const year = String(it.date || "").slice(0, 4) || "Etc.";
+      if (!yearGrids.has(year)) {
+        const sec = document.createElement("section");
+        sec.className = "pub-year gallery-year";
+        const h = document.createElement("div");
+        h.className = "pub-year-head";
+        h.innerHTML = `<h2>${safeText(year)}</h2>`;
+        const g = document.createElement("div");
+        g.className = "gallery-grid";
+        sec.appendChild(h);
+        sec.appendChild(g);
+        grid.appendChild(sec);
+        yearGrids.set(year, g);
+      }
+      return yearGrids.get(year);
+    };
     filtered.forEach((it, idx) => {
       const card = document.createElement("div");
       card.className = "gallery-item";
@@ -1070,7 +1091,7 @@ function renderGallery(items) {
 
       card.appendChild(media);
       card.appendChild(cap);
-      grid.appendChild(card);
+      gridFor(it).appendChild(card);
     });
 
     if (!filtered.length) {
