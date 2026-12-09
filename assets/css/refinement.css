@@ -139,6 +139,7 @@ h3 { font-size: 1.2rem; }
 /* Publications: 연도 밑 선은 굵고 진하게, 논문 사이 선도 연도 박스 위에서 보이게 */
 .pub-year .pub-list { border-top: 1px solid #9cb0c9; }
 .pub-year .pub-item { border-bottom-color: #c9d5e4; }
+.pub-year .pub-item:last-child { padding-bottom: 16px; }
 [data-theme="dark"] .pub-year .pub-list { border-top: 2px solid #4a6a99; }
 [data-theme="dark"] .pub-year .pub-item { border-bottom-color: #2c4266; }
 /* News: Publications와 같은 구분선 */
