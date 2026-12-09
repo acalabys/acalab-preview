@@ -224,7 +224,7 @@ function getResearchModal() {
     const it = items[current];
     $("rhImg").src = it.img;
     $("rhImg").alt = it.name || it.title || "";
-    $("rhGroup").textContent = it.group || "";
+    $("rhGroup").textContent = it.branch ? [it.branch, it.target].filter(Boolean).join(" · ") : (it.group || "");
     $("rhTitle").textContent = it.name || it.title || "";
     $("rhBody").innerHTML = researchBodyHtml(it);
     $("rhCount").textContent = items.length > 1 ? `${current + 1} / ${items.length}` : "";
@@ -310,56 +310,64 @@ function initHighlightModal(research) {
   });
 }
 
-// Research 페이지: 홈 하이라이트와 같은 분류로 섹션을 나누고 연구 카드를 보여준다
+// Research 페이지: 분류(Algorithm / Circuits / Architecture) 그림을 세로로 놓고,
+// 박스에 마우스를 올리면 가지(branch: LLM Quantization, Data Formats 등)가 뻗는다.
+// 가지를 누르면 그 연구가 팝업으로 열리고, 팝업 안에서 같은 분류의 다른 연구로 넘길 수 있다.
 function renderResearchPage(research, site) {
   const wrap = document.getElementById("researchCats");
   if (!wrap || !Array.isArray(research)) return;
-  const nav = document.getElementById("researchNav");
 
   const cats = ((site && site.hero && site.hero.highlights) || [])
     .map((h) => ({ ...h, items: research.filter((r) => r.highlight === h.title) }))
     .filter((c) => c.items.length);
 
-  if (nav) {
-    nav.innerHTML = cats.map((c) =>
-      `<a class="rs-nav-item" href="#${safeText(c.id)}"><span>${safeText(c.title)}</span><b>${c.items.length}</b></a>`
-    ).join("");
-  }
-
   wrap.innerHTML = "";
-  cats.forEach((c, ci) => {
-    const sec = el("section", "rs-cat");
-    sec.id = c.id || "";
-    sec.innerHTML = `
-      <div class="rs-cat-head">
-        <div class="rs-cat-titles">
+  cats.forEach((c) => {
+    // 같은 branch 이름의 연구는 가지 하나로 묶는다 (누르면 그중 첫 연구부터)
+    const branches = [];
+    c.items.forEach((it, i) => {
+      const key = it.branch || it.name || it.title || "";
+      let b = branches.find((x) => x.key === key);
+      if (!b) {
+        b = { key, target: it.target || "", first: i, names: [] };
+        branches.push(b);
+      }
+      b.names.push(it.name || it.title || "");
+    });
+
+    const row = el("section", "rt-row");
+    row.id = c.id || "";
+    row.innerHTML = `
+      <div class="rt-visual"><img src="${safeText(c.img || "")}" alt="${safeText(c.title)}" loading="lazy" decoding="async"></div>
+      <div class="rt-side">
+        <div class="rt-head">
           <h2>${safeText(c.title)}</h2>
           <p>${safeText(c.desc || "")}</p>
+          <span class="rt-hint" aria-hidden="true">Hover to explore</span>
         </div>
-        <span class="rs-count">${c.items.length} ${c.items.length > 1 ? "Projects" : "Project"}</span>
-      </div>
-      <div class="rs-cat-body">
-        <div class="rs-cat-visual"><img src="${safeText(c.img || "")}" alt="" loading="lazy" decoding="async"></div>
-        <div class="rs-grid"></div>
+        <ul class="rt-branches"></ul>
       </div>`;
-    const grid = sec.querySelector(".rs-grid");
-    c.items.forEach((it, i) => {
-      const card = el("button", "rs-card");
-      card.type = "button";
-      card.innerHTML = `
-        <span class="rs-thumb"><img src="${safeText(it.thumb || it.img)}" alt="" loading="lazy" decoding="async"></span>
-        <span class="rs-card-body">
-          <span class="rs-group">${safeText(it.group || "")}</span>
-          <span class="rs-card-title">${safeText(it.name || it.title || "")}</span>
-          ${researchVenuesHtml(it)}
-        </span>`;
-      card.addEventListener("click", () => getResearchModal().open(c.title, c.items, i, card, null));
-      grid.appendChild(card);
+    const ul = row.querySelector(".rt-branches");
+    branches.forEach((b, bi) => {
+      const li = el("li", "rt-branch");
+      li.style.setProperty("--i", bi);
+      const btn = el("button", "rt-node");
+      btn.type = "button";
+      btn.innerHTML = `
+        ${b.target ? `<span class="rt-target">${safeText(b.target)}</span>` : ""}
+        <span class="rt-node-text">
+          <span class="rt-node-name">${safeText(b.key)}</span>
+          <span class="rt-node-sub">${safeText(b.names.join(" · "))}</span>
+        </span>
+        <span class="rt-arrow" aria-hidden="true">→</span>`;
+      btn.addEventListener("click", () => getResearchModal().open(c.title, c.items, b.first, btn, null));
+      li.appendChild(btn);
+      ul.appendChild(li);
     });
-    wrap.appendChild(sec);
+    wrap.appendChild(row);
   });
 
-  // research.html#algorithm 처럼 들어오면, 카드가 그려진 뒤 그 섹션으로 이동
+  // research.html#algorithm 처럼 들어오면, 그려진 뒤 그 분류로 이동
   if (location.hash) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) target.scrollIntoView();

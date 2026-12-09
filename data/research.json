@@ -6,6 +6,8 @@
     "caption": "Advanced Model Quantization",
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
+    "branch": "LLM Quantization",
+    "target": "GPU",
     "group": "Full-Stack Optimization",
     "name": "Efficient Algorithm for Deep Learning Models",
     "venues": [
@@ -25,9 +27,8 @@
     "caption": "Exploring Full-Stack AI Acceleration",
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
-    "tags": [
-      "On-device learning"
-    ],
+    "branch": "On-device Learning",
+    "target": "Edge",
     "group": "Full-Stack Optimization",
     "name": "AI System Design With Hardware-Friendly Algorithm",
     "venues": [
@@ -50,9 +51,8 @@
     "caption": "System for ML Architectures",
     "link": "research.html#circuits",
     "highlight": "Circuits",
-    "tags": [
-      "Silicon-proven"
-    ],
+    "branch": "AI Processor Chip",
+    "target": "ASIC",
     "group": "Full-Stack Optimization",
     "name": "A Dataflow Architecture Design (AI Processor)",
     "venues": [
@@ -66,35 +66,14 @@
     ]
   },
   {
-    "img": "assets/img/research_2/mersit.png",
-    "thumb": "assets/img/research_thumb/mersit.webp",
-    "title": "MERSIT",
-    "caption": "A Novel 8-bit PTQ Data Format for Various DNNs",
-    "link": "research.html#architecture",
-    "highlight": "Architecture",
-    "tags": [
-      "Algorithm co-design"
-    ],
-    "group": "Domain-Specific Accelerator",
-    "name": "Hardware-Efficient Data Formats",
-    "venues": [
-      "DAC'24"
-    ],
-    "summary": [
-      "A novel 8-bit PTQ data format designed for various DNNs",
-      "Leveraging the dynamic configuration of exponent and fraction bits derived from Posit data format, but demonstrates enhanced decoding efficiency"
-    ],
-    "refs": [
-      "Nguyen-Dong Ho, Gyujun Jeong, Cheol-Min Kang, Seungkyu Choi, and Ik-Joon Chang, \"MERSIT: A Hardware-Efficient 8-bit Data Format with Enhanced Post-Training Quantization DNN Accuracy\" ACM/IEEE Design Automation Conference (DAC), 2024."
-    ]
-  },
-  {
     "img": "assets/img/research_2/mixed_precision.png",
     "thumb": "assets/img/research_thumb/mixed_precision.webp",
     "title": "Mixed Precision Architecture",
     "caption": "Efficient Hardware Designs",
-    "link": "research.html#architecture",
-    "highlight": "Architecture",
+    "link": "research.html#circuits",
+    "highlight": "Circuits",
+    "branch": "Mixed-Precision Datapath",
+    "target": "ASIC",
     "group": "Domain-Specific Accelerator",
     "name": "Mixed-precision Processing units",
     "venues": [
@@ -114,8 +93,10 @@
     "thumb": "assets/img/research_thumb/sparsity.webp",
     "title": "Sparsity-aware PE Architecture",
     "caption": "Removing Redundant Multiplications and Repetitive Data",
-    "link": "research.html#architecture",
-    "highlight": "Architecture",
+    "link": "research.html#circuits",
+    "highlight": "Circuits",
+    "branch": "Sparsity-aware PE",
+    "target": "ASIC",
     "group": "Domain-Specific Accelerator",
     "name": "Sparsity-aware PE architecture",
     "venues": [
@@ -132,15 +113,36 @@
     ]
   },
   {
+    "img": "assets/img/research_2/mersit.png",
+    "thumb": "assets/img/research_thumb/mersit.webp",
+    "title": "MERSIT",
+    "caption": "A Novel 8-bit PTQ Data Format for Various DNNs",
+    "link": "research.html#architecture",
+    "highlight": "Architecture",
+    "branch": "Data Formats",
+    "target": "Accelerator",
+    "group": "Domain-Specific Accelerator",
+    "name": "Hardware-Efficient Data Formats",
+    "venues": [
+      "DAC'24"
+    ],
+    "summary": [
+      "A novel 8-bit PTQ data format designed for various DNNs",
+      "Leveraging the dynamic configuration of exponent and fraction bits derived from Posit data format, but demonstrates enhanced decoding efficiency"
+    ],
+    "refs": [
+      "Nguyen-Dong Ho, Gyujun Jeong, Cheol-Min Kang, Seungkyu Choi, and Ik-Joon Chang, \"MERSIT: A Hardware-Efficient 8-bit Data Format with Enhanced Post-Training Quantization DNN Accuracy\" ACM/IEEE Design Automation Conference (DAC), 2024."
+    ]
+  },
+  {
     "img": "assets/img/research_2/pnm.png",
     "thumb": "assets/img/research_thumb/pnm.webp",
     "title": "Memory-Efficient Architecture",
     "caption": "Scalable Hardware-Software Solutions for Massive-Scale AI Retrieval Systems",
     "link": "research.html#architecture",
     "highlight": "Architecture",
-    "tags": [
-      "Memory-centric"
-    ],
+    "branch": "Vector Search Systems",
+    "target": "CPU + SSD",
     "group": "Domain-Specific Accelerator",
     "name": "Memory-Efficient Architecture for Vector Search",
     "venues": [
@@ -162,9 +164,8 @@
     "caption": "Optimizing AI Models for Hardware",
     "link": "research.html#architecture",
     "highlight": "Architecture",
-    "tags": [
-      "Algorithm co-design"
-    ],
+    "branch": "Multi-task Dataflow",
+    "target": "Accelerator",
     "group": "Full-Stack Optimization",
     "name": "Algorithm-Hardware Co-Design for Efficient DNN Processing",
     "venues": [
