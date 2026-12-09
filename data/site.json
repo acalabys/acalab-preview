@@ -20,9 +20,9 @@
       { "value": "M+", "label": "Members" }
     ],
     "highlights": [
-      { "id": "ai-accelerator", "title": "AI Accelerator", "desc": "Low-precision, sparsity, KV-cache, end-to-end efficiency.", "img": "assets/img/index/ai_acc_0.png" },
-      { "id": "soc-fpga", "title": "SoC / FPGA", "desc": "IP design, bus/DMA, verification, rapid prototyping.", "img": "assets/img/index/soc_0.png" },
-      { "id": "system-architecture", "title": "System Architecture", "desc": "HBM/DRAM, PIM, storage-compute co-design.", "img": "assets/img/index/archi_0.png" }
+      { "id": "algorithm", "title": "Algorithm", "desc": "Hardware-aware compression, quantization, and efficient learning for large AI models.", "img": "assets/img/index/area-algorithm.webp" },
+      { "id": "circuits", "title": "Circuits", "desc": "Silicon-proven AI processors and energy-efficient digital IC design.", "img": "assets/img/index/area-circuits.webp" },
+      { "id": "architecture", "title": "Architecture", "desc": "Accelerator microarchitecture, number formats, and memory-centric systems.", "img": "assets/img/index/area-architecture.webp" }
     ]
   },
   "contact": {

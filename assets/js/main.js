@@ -167,9 +167,11 @@ function renderHero(site) {
 
 // ===== Research 팝업 (홈 하이라이트와 Research 카드가 같이 씀) =====
 // 내용은 모두 data/research.json에서 온다. "highlight" 값이 분류(AI Accelerator 등)다.
+// 학회 배지(채운 칩) + 태그(테두리 칩, 예: Algorithm co-design)
 function researchVenuesHtml(it) {
   const v = (it.venues || []).map((x) => `<span class="rs-venue">${safeText(x)}</span>`).join("");
-  return v ? `<span class="rs-venues">${v}</span>` : "";
+  const t = (it.tags || []).map((x) => `<span class="rs-tag">${safeText(x)}</span>`).join("");
+  return v || t ? `<span class="rs-venues">${v}${t}</span>` : "";
 }
 
 function researchBodyHtml(it) {
@@ -331,7 +333,6 @@ function renderResearchPage(research, site) {
     sec.id = c.id || "";
     sec.innerHTML = `
       <div class="rs-cat-head">
-        <span class="rs-num">${String(ci + 1).padStart(2, "0")}</span>
         <div class="rs-cat-titles">
           <h2>${safeText(c.title)}</h2>
           <p>${safeText(c.desc || "")}</p>
@@ -359,7 +360,7 @@ function renderResearchPage(research, site) {
     wrap.appendChild(sec);
   });
 
-  // research.html#ai-accelerator 처럼 들어오면, 카드가 그려진 뒤 그 섹션으로 이동
+  // research.html#algorithm 처럼 들어오면, 카드가 그려진 뒤 그 섹션으로 이동
   if (location.hash) {
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target) target.scrollIntoView();

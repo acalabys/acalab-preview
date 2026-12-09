@@ -197,6 +197,7 @@ h3 { font-size: 1.2rem; }
 .rs-card-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; color: var(--text); }
 .rs-venues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
 .rs-venue { padding: 3px 9px; border: 1px solid #9fd6e8; border-radius: 4px; background: #e2f5fb; color: #0b5a74; font-size: .75rem; font-weight: 600; letter-spacing: .02em; }
+.rs-tag { padding: 3px 9px; border: 1px solid #c3d0e0; border-radius: 4px; color: var(--muted); font-size: .75rem; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .rs-card, .rs-card:hover { transition: none; transform: none; } }
 @media (max-width: 860px) {
   .rs-cat-body { grid-template-columns: minmax(0, 1fr); }
@@ -217,6 +218,7 @@ h3 { font-size: 1.2rem; }
 [data-theme="dark"] .rs-cat-titles h2 { color: #c9dbf5; }
 [data-theme="dark"] .rs-card:hover { border-color: #4a6a99; box-shadow: 0 12px 28px #0006; }
 [data-theme="dark"] .rs-venue { background: #0f3340; border-color: #22708a; color: #9fe3f5; }
+[data-theme="dark"] .rs-tag { border-color: #34507a; color: #9fb6d6; }
 [data-theme="dark"] .rh-sub { color: #9fc0ea; }
 
 /* Interior pages share the same typographic and spacing system. */
