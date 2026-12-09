@@ -115,9 +115,9 @@ h3 { font-size: 1.2rem; }
 .link:hover, .details-link:hover { color: var(--blue); border-color: var(--blue); }
 .grid-3, .grid-2 { gap: 28px; }
 .section.alt h2 { margin-bottom: 28px; }
-.highlight-link { border-radius: 6px; overflow: hidden; background: white; }
-.highlight-img-only { border-radius: 0; }
-.highlight-link:hover .highlight-img-only { transform: none; opacity: .94; }
+.highlight-link { border-radius: 10px; overflow: hidden; background: transparent; }
+.highlight-img-only { border-radius: 10px; }
+.highlight-link:hover .highlight-img-only { transform: none; opacity: 1; filter: brightness(1.08); }
 /* ===== Research Highlights 팝업 (홈 하단 하이라이트 클릭) ===== */
 .highlight-link { cursor: pointer; }
 .rh-modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px 16px; visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility 0s linear .2s; }
