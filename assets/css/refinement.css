@@ -412,7 +412,6 @@ a.member-card-value:hover { color: var(--blue); }
 }
 [data-theme="dark"] .skip-link,
 [data-theme="dark"] .member,
-[data-theme="dark"] .highlight-link,
 [data-theme="dark"] .seg-btn.active,
 [data-theme="dark"] .input,
 [data-theme="dark"] .select { background: var(--card); }
@@ -438,6 +437,8 @@ a.member-card-value:hover { color: var(--blue); }
 [data-theme="dark"] .member-social { background: var(--card); }
 [data-theme="dark"] .member-social:hover { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
 [data-theme="dark"] .pi-wrap .pub-link { background: var(--card-soft); }
+/* 연구 그림은 배경이 투명한 PNG라 다크 배경에서 검은 선이 묻힘 → 흰 바탕을 깔아줌 (홈 하이라이트 카드도 흰색 유지) */
+[data-theme="dark"] img[src*="assets/img/research"] { background: #fff; border-radius: 6px; padding: 6px; }
 /* 논문 배지 */
 [data-theme="dark"] .mark { background: #ffffff0d; }
 [data-theme="dark"] .mark-top-tier { background: #1b2f55; border-color: #3a5a9a; color: #b9d0ff; }
