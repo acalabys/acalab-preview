@@ -358,16 +358,20 @@ function buildPubItem(p, highlightNames) {
     linksRow.appendChild(a);
   });
 
-  // venue + links 한 줄, 그 아래 marks
+  // venue 한 줄, 그 아래 줄에 marks(왼쪽) + DOI 등 links(오른쪽 끝)
   const whereRow = document.createElement("div");
   whereRow.className = "pub-where-row";
   whereRow.appendChild(where);
-  if (linksRow.childNodes.length) whereRow.appendChild(linksRow);
+
+  const badgeRow = document.createElement("div");
+  badgeRow.className = "pub-badge-row";
+  if (marksRow.childNodes.length) badgeRow.appendChild(marksRow);
+  if (linksRow.childNodes.length) badgeRow.appendChild(linksRow);
 
   item.appendChild(title);
   item.appendChild(meta);
   item.appendChild(whereRow);
-  if (marksRow.childNodes.length) item.appendChild(marksRow);
+  if (badgeRow.childNodes.length) item.appendChild(badgeRow);
   return item;
 }
 

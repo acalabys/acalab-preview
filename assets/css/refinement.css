@@ -140,7 +140,13 @@ h3 { font-size: 1.2rem; }
 .pub-link { border-radius: 4px; padding: 5px 11px; font-size: .8125rem; font-weight: 500; }
 .mark { padding: 3px 7px; font-size: .75rem; border-radius: 3px; font-weight: 500; }
 .pub-where-row { gap: 10px; }
-.pub-marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+/* venue 아래 줄: 배지(왼쪽) + DOI(오른쪽 끝), 같은 높이의 작은 박스로 통일 */
+.pub-badge-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.pub-marks { display: flex; flex-wrap: wrap; gap: 6px; }
+.pub-badge-row .pub-links { margin: 0 0 0 auto; }
+.pub-badge-row .mark, .pub-badge-row .pub-link { padding: 3px 8px; font-size: .75rem; line-height: 1.5; border-radius: 3px; }
+/* Top-tier 배지: 사이트 파랑과 구분되는 보라 톤 */
+.mark-top-tier { background: #f1ecff; border-color: #cbbcf3; color: #4b2a96; }
 .pub-detail { min-width: 0; }
 .members-sections { gap: 44px; }
 .block-head { margin-bottom: 18px; }
@@ -442,7 +448,7 @@ a.member-card-value:hover { color: var(--blue); }
 [data-theme="dark"] img[src*="assets/img/research"] { background: #fff; border-radius: 6px; padding: 6px; }
 /* 논문 배지 */
 [data-theme="dark"] .mark { background: #ffffff0d; }
-[data-theme="dark"] .mark-top-tier { background: #1b2f55; border-color: #3a5a9a; color: #b9d0ff; }
+[data-theme="dark"] .mark-top-tier { background: #2a1f4d; border-color: #5b45a0; color: #d4c6ff; }
 [data-theme="dark"] .mark-scie-q1 { background: #15321f; border-color: #2f6b44; color: #a6e3b8; }
 [data-theme="dark"] .mark-major { background: #3a2a12; border-color: #7a5a25; color: #f5cf8e; }
 [data-theme="dark"] .mark-best-paper-award { background: #3f1616; border-color: #b33a3a; color: #ffb4b4; }
