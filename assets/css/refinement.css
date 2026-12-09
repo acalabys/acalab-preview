@@ -54,11 +54,10 @@ h3 { font-size: 1.2rem; }
 .nav { min-height: 88px; gap: 24px; }
 .brand { gap: 16px; min-width: 0; }
 .brand:hover { text-decoration: none; }
-.brand-mark { width: 88px; height: 52px; border-radius: 0; flex-shrink: 0; }
+.brand-mark { width: 121px; height: 56px; border-radius: 0; flex-shrink: 0; }
 .brand-name { font-size: .875rem; font-weight: 500; letter-spacing: .015em; line-height: 1.5; max-width: 210px; }
 /* "Algorithm, Circuits, Architecture" 워드마크 이미지 (assets/img/aca-wordmark.png) */
-.brand-wordmark { display: block; flex: 0 1 auto; width: 344px; max-width: 100%; min-width: 0; height: auto; }
-.nav-menu { gap: 25px; }
+.nav-menu { gap: 40px; }
 .nav-menu a { padding: 29px 0 27px; border-radius: 0; font-size: .875rem; font-weight: 500; color: #d5e2f5; border-bottom: 2px solid transparent; }
 .nav-menu a.active, .nav-menu a:hover { background: transparent; color: white; border-bottom-color: #a7cbff; }
 .nav-toggle { border-radius: 5px; min-height: 44px; font-size: .875rem; }
@@ -231,9 +230,8 @@ h3 { font-size: 1.2rem; }
 .footer-links { gap: 22px; font-size: .875rem; }
 
 @media (max-width: 1050px) {
-  .nav-menu { gap: 17px; }
+  .nav-menu { gap: 26px; }
   .brand-name { max-width: 155px; font-size: .8125rem; }
-  .brand-wordmark { width: 283px; }
   .hero-grid { gap: 36px; }
   .member-grid { grid-template-columns: 1fr; }
 }
@@ -256,7 +254,7 @@ h3 { font-size: 1.2rem; }
 @media (max-width: 560px) {
   .container { padding-inline: 20px; }
   .brand { gap: 10px; }
-  .brand-mark { width: 70px; height: 44px; }
+  .brand-mark { width: 86px; height: 40px; }
   .brand-name { max-width: 160px; font-size: .75rem; }
   .nav { gap: 10px; }
   .nav-toggle { padding: 8px 11px; }
@@ -482,6 +480,7 @@ a.member-card-value:hover { color: var(--blue); }
 
 /* 해/달 전환 버튼 (main.js가 헤더에 추가) */
 .nav-menu { margin-left: auto; }
+@media (min-width: 861px) { .theme-toggle { margin-left: 16px; } }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 36px; height: 36px; padding: 0; border: 1px solid #ffffff2e; border-radius: 50%; background: transparent; color: #d5e2f5; }
 .theme-toggle:hover { color: #fff; border-color: #a7cbff; background: #ffffff14; }
 .theme-toggle svg { width: 18px; height: 18px; }
