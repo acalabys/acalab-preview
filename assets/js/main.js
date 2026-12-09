@@ -152,14 +152,17 @@ function renderHero(site) {
       link.dataset.highlight = h.title || "";
       link.setAttribute("aria-label", `${h.title || "Research"} 연구 보기`);
 
-      const img = document.createElement("img");
-      img.src = h.img;
-      img.alt = h.title;
-      img.className = "highlight-img-only";
-      img.loading = "lazy";
-      img.decoding = "async";
-      
-      link.appendChild(img);
+      // 라이트 모드용 그림(imgLight)이 있으면 두 장을 넣고 CSS가 테마에 맞는 한 장만 보여준다
+      const variants = h.imgLight ? [[h.imgLight, "theme-img-light"], [h.img, "theme-img-dark"]] : [[h.img, ""]];
+      variants.forEach(([src, cls]) => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = h.title;
+        img.className = ("highlight-img-only " + cls).trim();
+        img.loading = "lazy";
+        img.decoding = "async";
+        link.appendChild(img);
+      });
       hg.appendChild(link);
     });
   }
@@ -338,7 +341,9 @@ function renderResearchPage(research, site) {
     const row = el("section", "rt-row");
     row.id = c.id || "";
     row.innerHTML = `
-      <div class="rt-visual"><img src="${safeText(c.img || "")}" alt="${safeText(c.title)}" loading="lazy" decoding="async"></div>
+      <div class="rt-visual">${c.imgLight
+        ? `<img class="theme-img-light" src="${safeText(c.imgLight)}" alt="${safeText(c.title)}" loading="lazy" decoding="async"><img class="theme-img-dark" src="${safeText(c.img || "")}" alt="" loading="lazy" decoding="async">`
+        : `<img src="${safeText(c.img || "")}" alt="${safeText(c.title)}" loading="lazy" decoding="async">`}</div>
       <div class="rt-side">
         <div class="rt-head">
           <h2>${safeText(c.title)}</h2>

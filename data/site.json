@@ -20,9 +20,9 @@
       { "value": "M+", "label": "Members" }
     ],
     "highlights": [
-      { "id": "algorithm", "title": "Algorithm", "desc": "Hardware-aware compression, quantization, and efficient learning for large AI models.", "img": "assets/img/index/area-algorithm.webp" },
-      { "id": "circuits", "title": "Circuits", "desc": "Silicon-proven AI processors and energy-efficient digital IC design.", "img": "assets/img/index/area-circuits.webp" },
-      { "id": "architecture", "title": "Architecture", "desc": "Accelerator microarchitecture, number formats, and memory-centric systems.", "img": "assets/img/index/area-architecture.webp" }
+      { "id": "algorithm", "title": "Algorithm", "desc": "Hardware-aware compression, quantization, and efficient learning for large AI models.", "img": "assets/img/index/area-algorithm.webp", "imgLight": "assets/img/index/area-algorithm-light.webp" },
+      { "id": "circuits", "title": "Circuits", "desc": "Silicon-proven AI processors and energy-efficient digital IC design.", "img": "assets/img/index/area-circuits.webp", "imgLight": "assets/img/index/area-circuits-light.webp" },
+      { "id": "architecture", "title": "Architecture", "desc": "Accelerator microarchitecture, number formats, and memory-centric systems.", "img": "assets/img/index/area-architecture.webp", "imgLight": "assets/img/index/area-architecture-light.webp" }
     ]
   },
   "contact": {
