@@ -335,9 +335,9 @@ function buildPubItem(p, highlightNames) {
   }
   where.innerHTML = `<b>${venuePart}</b><span class="pub-where-meta">${safeText(metaPart)}</span>`;
 
-  // marks (venue 옆으로)
+  // marks (venue 아래 줄에)
   const marksRow = document.createElement("div");
-  marksRow.className = "mark-row inline";
+  marksRow.className = "mark-row pub-marks";
   (p.marks || []).forEach(mk => {
     const span = document.createElement("span");
     mk = String(mk).toLowerCase();
@@ -358,16 +358,16 @@ function buildPubItem(p, highlightNames) {
     linksRow.appendChild(a);
   });
 
-  // venue + marks + links 한 줄
+  // venue + links 한 줄, 그 아래 marks
   const whereRow = document.createElement("div");
   whereRow.className = "pub-where-row";
   whereRow.appendChild(where);
-  if (marksRow.childNodes.length) whereRow.appendChild(marksRow);
   if (linksRow.childNodes.length) whereRow.appendChild(linksRow);
 
   item.appendChild(title);
   item.appendChild(meta);
   item.appendChild(whereRow);
+  if (marksRow.childNodes.length) item.appendChild(marksRow);
   return item;
 }
 

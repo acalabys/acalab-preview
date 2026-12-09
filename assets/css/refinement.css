@@ -140,6 +140,7 @@ h3 { font-size: 1.2rem; }
 .pub-link { border-radius: 4px; padding: 5px 11px; font-size: .8125rem; font-weight: 500; }
 .mark { padding: 3px 7px; font-size: .75rem; border-radius: 3px; font-weight: 500; }
 .pub-where-row { gap: 10px; }
+.pub-marks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pub-detail { min-width: 0; }
 .members-sections { gap: 44px; }
 .block-head { margin-bottom: 18px; }
