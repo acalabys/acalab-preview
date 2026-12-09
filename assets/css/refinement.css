@@ -136,6 +136,11 @@ h3 { font-size: 1.2rem; }
 .pub-year { padding: 22px 28px 6px; background: #f3f6fb; border: 1px solid #d9e2ee; border-radius: 8px; }
 .pub-year .pub-list { background: transparent; }
 @media (max-width: 560px) { .pub-year { padding: 18px 16px 4px; } }
+/* Publications: 연도 밑 선은 굵고 진하게, 논문 사이 선도 연도 박스 위에서 보이게 */
+.pub-year .pub-list { border-top: 2px solid #9cb0c9; }
+.pub-year .pub-item { border-bottom-color: #c9d5e4; }
+[data-theme="dark"] .pub-year .pub-list { border-top-color: #4a6a99; }
+[data-theme="dark"] .pub-year .pub-item { border-bottom-color: #2c4266; }
 .pub-item { padding: 25px 0; }
 .pub-title { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.5; }
 .pub-meta { font-size: .9375rem; margin-top: 8px; }
