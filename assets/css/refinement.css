@@ -100,6 +100,7 @@ h3 { font-size: 1.2rem; }
 .card-list { gap: 0; border-top: 1px solid var(--line); }
 .news-card.card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; padding: 23px 0 !important; }
 .news-row { gap: 28px; align-items: center; } /* 날짜를 본문 높이의 가운데에 */
+.news-card p.news-body { margin-top: 0; } /* 위쪽에만 붙던 8px 여백 제거 → 위아래 여백 같게 */
 .news-date { width: 108px; font-size: .8125rem; color: #41638d; font-variant-numeric: tabular-nums; letter-spacing: .015em; }
 .news-date .pill { background: none; border: 0; padding: 0; border-radius: 0; }
 .news-date b { font-weight: 500; }
