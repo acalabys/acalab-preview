@@ -7,9 +7,9 @@
   <script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Research | Algorithm, Circuits, Architecture Lab</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209-7" />
-  <link rel="stylesheet" href="assets/css/refinement.css?v=20261209-7" />
-  <script defer src="assets/js/main.js?v=20261209-7"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209-8" />
+  <link rel="stylesheet" href="assets/css/refinement.css?v=20261209-8" />
+  <script defer src="assets/js/main.js?v=20261209-8"></script>
 </head>
 
 <body data-page="research">
@@ -73,104 +73,9 @@
         </div>
       </section>
 
-      <!-- Section 2 -->
-      <section class="card research-card">
-        <div class="section-head">
-          <h2>Full-Stack Optimization for AI Acceleration</h2>
-          <a class="details-link" href="research1.html" aria-label="Full-Stack Optimization details">Details →</a>
-        </div>
-
-        <!-- Subtopic 1: left image, right text (5:5) -->
-        <div class="subtopic card-content">
-          <div class="subtopic-head">
-            <h3>ML for System (Algorithm-Hardware Co-Design)</h3>
-          </div>
-
-          <div class="split split-5-5">
-            <div class="split-media no-border">
-              <img src="assets/img/research/fullstack-1.png" alt="ML for System (Algorithm-Hardware Co-Design)" loading="lazy" decoding="async">
-            </div>
-            <div class="split-body">
-              <p class="muted">
-              </p>
-              <ul class="clean-list">
-                <li>Algorithm-based studies for future AI applications</li>
-                <li>Developing hardware-friendly software optimizations <br/> - Quantization (Compression) / Low-precision computing <br/> - Sparsity / Pruning <br/> - Approximate computing </li>
-                <li>Reducing the burden of computational complexity for the system architecture</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subtopic 2: right image, left text (5:5) -->
-        <div class="subtopic card-content">
-          <div class="subtopic-head">
-            <h3>System for ML (Accelerator Architectures)</h3>
-          </div>
-
-          <div class="split split-5-5 reverse-on-desktop">
-            <div class="split-media no-border">
-              <img src="assets/img/research/fullstack-2.png" alt="System for ML (Accelerator Architectures)" loading="lazy" decoding="async">
-            </div>
-            <div class="split-body left-text">
-              <ul class="clean-list">
-                <li>Computer architecture <br/> - System-on-Chip (SoC) architecture design <br/> - Dedicated computing core (processing units, ALU, etc.) design</li>
-                <li>Computing platforms for near-memory processing, processing-in-memory (PIM), etc.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="card research-card">
-        <div class="section-head">
-          <h2>Domain-Specific Accelerator Design</h2>
-          <a class="details-link" href="research2.html" aria-label="Domain-Specific Accelerator details">Details →</a>
-        </div>
-
-        <!-- Subtopic 1: left image, right text (5:5) -->
-        <div class="subtopic card-content">
-          <div class="subtopic-head">
-            <h3>AI Accelerator Design</h3>
-          </div>
-
-          <div class="split split-5-5">
-            <div class="split-media no-border">
-              <img src="assets/img/research/domain-1.png" alt="AI Accelerator Design" loading="lazy" decoding="async">
-            </div>
-            <div class="split-body">
-              <p class="muted">
-              </p>
-              <ul class="clean-list">
-                <li>Area-, power-, energy-efficient hardware logic designs</li>
-                <li>FPGA prototyping, microarchitecture design for specific AI algorithms</li>
-                <li>Digital integrated circuit design and chip fabrication</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Subtopic 2: left text, right image (2:8) -->
-        <div class="subtopic card-content">
-          <div class="subtopic-head">
-            <h3>Dedicated Hardware Design for Various Domains</h3>
-          </div>
-
-          <div class="split split-2-8 align-center">
-            <div class="split-body left-text">
-              <ul class="clean-list">
-                <li>Robotics</li>
-                <li>Communications</li>
-                <li>Database</li>
-              </ul>
-            </div>
-            <div class="split-media no-border">
-              <img src="assets/img/research/domain-2.png" alt="Dedicated Hardware Design for Various Domains" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- 연구 분류 (홈 Research Highlights와 같은 분류). 내용은 data/research.json에서 그린다 -->
+      <nav class="rs-nav" id="researchNav" aria-label="Research areas"></nav>
+      <div class="rs-cats" id="researchCats"></div>
     </div>
   </main>
 

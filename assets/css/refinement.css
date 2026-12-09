@@ -161,6 +161,63 @@ h3 { font-size: 1.2rem; }
 [data-theme="dark"] .rh-arrow { background: var(--card-soft); color: #c9dbf5; }
 [data-theme="dark"] .rh-dot { background: #34507a; }
 [data-theme="dark"] .rh-dot.active { background: #8fb0dc; }
+/* 팝업 안: 분류 태그, 학회 배지, Summary/Reference */
+.rh-group { margin-bottom: 4px; font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rh-body .rs-venues { margin: 2px 0 6px; }
+.rh-sub { margin: 18px 0 8px; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue-dark); }
+.rh-list { margin: 0; padding-left: 18px; }
+.rh-list > li + li { margin-top: 6px; }
+.rh-refs > li { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+.rh-more[hidden] { display: none; }
+
+/* ===== Research 페이지: 홈 하이라이트와 같은 3개 분류 ===== */
+.research-sections { gap: 0; }
+.rs-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 0; }
+.rs-nav-item { display: inline-flex; align-items: center; gap: 10px; padding: 9px 12px 9px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-soft); color: var(--blue-dark); font-size: .9375rem; font-weight: 500; transition: border-color .18s ease, background .18s ease; }
+.rs-nav-item:hover { text-decoration: none; border-color: #9cb0c9; background: var(--blue-soft); }
+.rs-nav-item b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: var(--blue); color: #fff; font-size: .75rem; font-weight: 600; }
+.rs-cat { padding-top: 56px; }
+.rs-cat-head { display: flex; align-items: flex-end; gap: 20px; padding-bottom: 18px; margin-bottom: 28px; border-bottom: 1px solid #9cb0c9; }
+.rs-num { font-family: "Space Grotesk", var(--font); font-size: 3rem; line-height: .9; color: #a9c4ea; letter-spacing: -.04em; }
+.rs-cat-titles { flex: 1; min-width: 0; }
+.rs-cat-titles h2 { margin: 0 0 4px; font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 600; color: var(--blue-dark); }
+.rs-cat-titles p { margin: 0; color: var(--muted); font-size: .9375rem; }
+.rs-count { flex-shrink: 0; font-size: .8125rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rs-cat-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; align-items: start; }
+.rs-cat-visual { position: sticky; top: 112px; }
+.rs-cat-visual img { display: block; width: 100%; border-radius: 8px; }
+.rs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.rs-card { display: flex; flex-direction: column; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card, #fff); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.rs-card:hover { border-color: #9cb0c9; box-shadow: 0 12px 28px #0d284d1f; transform: translateY(-2px); }
+.rs-card:focus-visible { outline: 3px solid #568fee; outline-offset: 3px; }
+.rs-thumb { display: block; height: 190px; padding: 14px; background: #fff; border-bottom: 1px solid var(--line); }
+.rs-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rs-card-body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 16px 18px 18px; }
+.rs-group { font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.rs-card-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.45; color: var(--text); }
+.rs-venues { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.rs-venue { padding: 3px 9px; border: 1px solid #9fd6e8; border-radius: 4px; background: #e2f5fb; color: #0b5a74; font-size: .75rem; font-weight: 600; letter-spacing: .02em; }
+@media (prefers-reduced-motion: reduce) { .rs-card, .rs-card:hover { transition: none; transform: none; } }
+@media (max-width: 860px) {
+  .rs-cat-body { grid-template-columns: minmax(0, 1fr); }
+  .rs-cat-visual { display: none; }
+}
+@media (max-width: 560px) {
+  .rs-cat { padding-top: 44px; }
+  .rs-cat-head { flex-wrap: wrap; gap: 8px 14px; }
+  .rs-num { font-size: 2.25rem; }
+  .rs-count { width: 100%; }
+  .rs-grid { grid-template-columns: minmax(0, 1fr); }
+  .rs-thumb { height: 170px; }
+}
+[data-theme="dark"] .rs-nav-item { background: var(--card-soft); color: #c9dbf5; }
+[data-theme="dark"] .rs-nav-item:hover { background: var(--card); border-color: #4a6a99; }
+[data-theme="dark"] .rs-cat-head { border-bottom-color: #4a6a99; }
+[data-theme="dark"] .rs-num { color: #34507a; }
+[data-theme="dark"] .rs-cat-titles h2 { color: #c9dbf5; }
+[data-theme="dark"] .rs-card:hover { border-color: #4a6a99; box-shadow: 0 12px 28px #0006; }
+[data-theme="dark"] .rs-venue { background: #0f3340; border-color: #22708a; color: #9fe3f5; }
+[data-theme="dark"] .rh-sub { color: #9fc0ea; }
 
 /* Interior pages share the same typographic and spacing system. */
 .page { padding-top: 52px; padding-bottom: 72px; }
