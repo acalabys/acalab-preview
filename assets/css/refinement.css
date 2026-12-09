@@ -631,3 +631,5 @@ a.member-card-value:hover { color: var(--blue); }
 @media (max-width: 860px) {
   .nav-toggle { margin-left: auto; }
 }
+/* 새 개요 그림은 자체 남색 배경이라 흰 테두리를 넣지 않음 */
+[data-theme="dark"] img.theme-img-dark { background: none; padding: 0; border-radius: 14px; }
