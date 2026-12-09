@@ -101,12 +101,16 @@ h3 { font-size: 1.2rem; }
 .news-card.card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; padding: 23px 0 !important; }
 .news-row { gap: 28px; align-items: center; } /* 날짜를 본문 높이의 가운데에 */
 .news-card p.news-body { margin-top: 0; } /* 위쪽에만 붙던 8px 여백 제거 → 위아래 여백 같게 */
-.news-date { width: 108px; font-size: .8125rem; color: #41638d; font-variant-numeric: tabular-nums; letter-spacing: .015em; }
+/* 날짜: 월 일(위) / 연도(아래) */
+.news-md { display: block; font-size: .9375rem; font-weight: 600; color: #1b3d6a; line-height: 1.4; white-space: nowrap; }
+.news-y { display: block; font-size: .8125rem; color: var(--muted); line-height: 1.4; }
+[data-theme="dark"] .news-md { color: #c9dbf5; }
+.news-date { width: 120px; flex-shrink: 0; font-size: .8125rem; color: #41638d; font-variant-numeric: tabular-nums; letter-spacing: .015em; }
 .news-date .pill { background: none; border: 0; padding: 0; border-radius: 0; }
 .news-date b { font-weight: 500; }
 .news-body { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.8; }
 .news-card p.muted strong { font-weight: 600; color: #1b3d6a; }
-.news-card .link { display: inline-block; margin: 10px 0 0 136px; }
+.news-card .link { display: inline-block; margin: 10px 0 0 148px; }
 .link, .details-link { padding: 0 0 3px; border: 0; border-bottom: 1px solid #adc1df; border-radius: 0; background: transparent; font-size: .875rem; font-weight: 500; line-height: 1.6; }
 .link:hover, .details-link:hover { color: var(--blue); border-color: var(--blue); }
 .grid-3, .grid-2 { gap: 28px; }
@@ -264,6 +268,8 @@ h3 { font-size: 1.2rem; }
   .lead { font-size: 1rem; }
   .carousel-stage img { height: 250px; }
   .news-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .news-md, .news-y { display: inline; font-size: .8125rem; }
+  .news-y::before { content: ", "; }
   .news-date { width: auto; }
   .news-card.card { padding: 20px 0 !important; }
   .news-card .link { margin-left: 0; }

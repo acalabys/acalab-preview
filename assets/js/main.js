@@ -186,7 +186,13 @@ function renderNews(news) {
     const row = el("div", "news-row");
 
     if (dateText) {
-      const dateEl = el("div", "news-date", `<span class="pill"><b>${safeText(dateText)}</b></span>`);
+      // 2026-10-12 → "October 12" / "2026" 두 줄 (형식이 다르면 원문 그대로)
+      const dm = dateText.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const dateHtml = dm && MONTHS[+dm[2] - 1]
+        ? `<span class="news-md">${MONTHS[+dm[2] - 1]} ${+dm[3]}</span><span class="news-y">${dm[1]}</span>`
+        : `<span class="pill"><b>${safeText(dateText)}</b></span>`;
+      const dateEl = el("div", "news-date", dateHtml);
       row.appendChild(dateEl);
     }
 
