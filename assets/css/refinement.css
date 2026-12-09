@@ -58,7 +58,7 @@ h3 { font-size: 1.2rem; }
 .brand-name { font-size: .875rem; font-weight: 500; letter-spacing: .015em; line-height: 1.5; max-width: 210px; }
 /* "Algorithm, Circuits, Architecture" 워드마크 이미지 (assets/img/aca-wordmark.png) */
 .nav-menu { gap: 64px; }
-.nav-menu a { padding: 29px 0 27px; border-radius: 0; font-size: .9375rem; font-weight: 500; color: #d5e2f5; border-bottom: 2px solid transparent; }
+.nav-menu a { padding: 29px 0 27px; border-radius: 0; font-size: 1.0625rem; font-weight: 500; color: #d5e2f5; border-bottom: 2px solid transparent; }
 .nav-menu a.active, .nav-menu a:hover { background: transparent; color: white; border-bottom-color: #a7cbff; }
 .nav-toggle { border-radius: 5px; min-height: 44px; font-size: .875rem; }
 
@@ -235,7 +235,7 @@ h3 { font-size: 1.2rem; }
 .footer-links { gap: 22px; font-size: .875rem; }
 
 @media (max-width: 1050px) {
-  .nav-menu { gap: 40px; }
+  .nav-menu { gap: 30px; } /* 글씨 17px에서 좁은 PC 화면에 한 줄로 들어가게 */
   .brand-name { max-width: 155px; font-size: .8125rem; }
   .hero-grid { gap: 36px; }
   .member-grid { grid-template-columns: 1fr; }
