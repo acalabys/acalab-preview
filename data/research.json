@@ -7,7 +7,6 @@
     "link": "research.html#algorithm",
     "highlight": "Algorithm",
     "topics": [
-      "Quantization",
       "LLM"
     ],
     "group": "Full-Stack Optimization",
@@ -56,7 +55,7 @@
     "highlight": "Circuits",
     "topics": [
       "ASIC",
-      "Low-Power"
+      "Accelerator"
     ],
     "group": "Full-Stack Optimization",
     "name": "A Dataflow Architecture Design (AI Processor)",
@@ -78,8 +77,8 @@
     "link": "research.html#circuits",
     "highlight": "Circuits",
     "topics": [
-      "Mixed-Precision",
-      "Low-Power"
+      "Accelerator",
+      "Data Format"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Mixed-precision Processing units",
@@ -103,8 +102,7 @@
     "link": "research.html#circuits",
     "highlight": "Circuits",
     "topics": [
-      "Sparsity",
-      "Low-Power"
+      "Accelerator"
     ],
     "group": "Domain-Specific Accelerator",
     "name": "Sparsity-aware PE architecture",
@@ -152,7 +150,6 @@
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "ANNS",
       "Memory-Centric"
     ],
     "group": "Domain-Specific Accelerator",
@@ -177,7 +174,8 @@
     "link": "research.html#architecture",
     "highlight": "Architecture",
     "topics": [
-      "Dataflow"
+      "Accelerator",
+      "On-device"
     ],
     "group": "Full-Stack Optimization",
     "name": "Algorithm-Hardware Co-Design for Efficient DNN Processing",
